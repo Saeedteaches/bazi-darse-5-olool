@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>سفر شگفت‌انگیز در بدن انسان | علوم پنجم</title>
-<!-- کتابخانه کاغذرنگی جشن (کاربردی روی گیت‌هاب پیجز) -->
+<!-- کتابخانه کاغذرنگی جشن -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <style>
   :root {
@@ -111,6 +111,14 @@
     border: 2px solid #fde68a;
     font-size: 13px;
     white-space: nowrap;
+    transition: transform 0.25s ease;
+  }
+
+  .score-badge.bump {
+    transform: scale(1.2);
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #4ade80;
   }
 
   .btn-fs {
@@ -138,6 +146,18 @@
     border-radius: 16px;
     padding: 10px 14px;
     margin-bottom: 12px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .robot-box.state-good {
+    background: #f0fdf4;
+    border-color: #22c55e;
+  }
+
+  .robot-box.state-wrong {
+    background: #fef2f2;
+    border-color: #ef4444;
+    animation: wrongShake 0.4s ease;
   }
 
   .robot-avatar {
@@ -155,12 +175,92 @@
     text-align: right;
   }
 
-  .robot-speech.good { color: #15803d; }
-  .robot-speech.hint { color: #b45309; }
+  .robot-speech.good { color: #15803d; font-weight: bold; }
+  .robot-speech.hint { color: #dc2626; font-weight: bold; }
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
+  }
+
+  @keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  @keyframes correctPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  /* لایه افکت‌های موضوعی هنگام پاسخ درست */
+  #topicFxLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 998;
+    overflow: hidden;
+  }
+
+  .fx-ring {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 6px solid #22c55e;
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.9;
+    animation: fxRingExpand 0.85s ease-out forwards;
+  }
+
+  @keyframes fxRingExpand {
+    to {
+      transform: translate(-50%, -50%) scale(9);
+      opacity: 0;
+    }
+  }
+
+  .fx-banner {
+    position: fixed;
+    top: 22%;
+    left: 50%;
+    transform: translate(-50%, 0) scale(0.7);
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 10px 28px rgba(34, 197, 94, 0.45);
+    border: 2px solid #bbf7d0;
+    opacity: 0;
+    white-space: nowrap;
+    animation: fxBannerPop 1.3s ease forwards;
+  }
+
+  @keyframes fxBannerPop {
+    0% { opacity: 0; transform: translate(-50%, 16px) scale(0.7); }
+    20% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+    80% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -22px) scale(0.95); }
+  }
+
+  .fx-particle {
+    position: fixed;
+    font-size: 28px;
+    user-select: none;
+    animation: fxFloatUp 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes fxFloatUp {
+    0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); opacity: 0; }
   }
 
   .page {
@@ -266,8 +366,22 @@
   }
 
   .btn-option:hover { border-color: var(--primary); background: #f0f9ff; }
-  .btn-option.correct { background: #dcfce7; border-color: var(--success); color: #166534; }
-  .btn-option.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+
+  .btn-option.correct {
+    background: #22c55e !important;
+    border-color: #15803d !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 0 #15803d, 0 0 18px rgba(34, 197, 94, 0.55) !important;
+    animation: correctPop 0.4s ease;
+  }
+
+  .btn-option.wrong {
+    background: #ef4444 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 0 #b91c1c !important;
+    animation: wrongShake 0.4s ease;
+  }
 
   @keyframes pop {
     0% { transform: scale(0.8); }
@@ -275,7 +389,7 @@
     100% { transform: scale(1); }
   }
 
-  /* قاب سینمایی تصاویر سه‌بعدی با حفظ نسبت ۳ به ۴ برای دقت نقاط کلیک‌پذیر */
+  /* قاب سینمایی تصاویر سه‌بعدی */
   .visual-stage {
     position: relative;
     height: 340px;
@@ -288,6 +402,12 @@
     border: 3px solid #22d3ee;
     box-shadow: 0 0 26px rgba(34, 211, 238, 0.32);
     user-select: none;
+  }
+
+  .visual-stage.wrong-flash {
+    border-color: #ef4444;
+    box-shadow: 0 0 26px rgba(239, 68, 68, 0.65);
+    animation: wrongShake 0.4s ease;
   }
 
   .visual-stage img {
@@ -316,7 +436,7 @@
     75% { transform: scale(1.025) rotate(1.2deg); }
   }
 
-  /* دست تکان‌دهنده هولوگرافیک برای خوشامدگویی اسکلت صفحه اول */
+  /* دست تکان‌دهنده هولوگرافیک صفحه اول */
   .wave-badge {
     position: absolute;
     top: 12px;
@@ -392,10 +512,17 @@
   }
 
   .img-hotspot.found {
-    background: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.45);
     border: 3px solid #4ade80;
-    box-shadow: 0 0 24px #22c55e;
-    animation: none;
+    box-shadow: 0 0 26px #22c55e;
+    animation: correctPop 0.4s ease;
+  }
+
+  .img-hotspot.wrong-spot {
+    background: rgba(239, 68, 68, 0.45);
+    border: 3px solid #f87171;
+    box-shadow: 0 0 24px #ef4444;
+    animation: wrongShake 0.4s ease;
   }
 
   @keyframes hotspotPulse {
@@ -460,9 +587,9 @@
 
   .cord-hotspot.found {
     border: 3px solid #4ade80;
-    background: rgba(34, 197, 94, 0.25);
-    box-shadow: 0 0 26px #22c55e;
-    animation: none;
+    background: rgba(34, 197, 94, 0.35);
+    box-shadow: 0 0 28px #22c55e;
+    animation: correctPop 0.4s ease;
   }
 
   @keyframes goldPulse {
@@ -531,6 +658,12 @@
     margin: 0 auto 10px;
     width: 100%;
     max-width: 480px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .arm-box.power-glow {
+    border-color: #22c55e;
+    box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
   }
 
   .arm-box svg {
@@ -556,6 +689,21 @@
     max-width: 380px;
     margin: 10px auto;
     box-shadow: 0 8px 20px rgba(251, 146, 60, 0.14);
+    transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .organ-card.card-correct {
+    background: #f0fdf4;
+    border-color: #22c55e;
+    box-shadow: 0 0 26px rgba(34, 197, 94, 0.4);
+    animation: correctPop 0.45s ease;
+  }
+
+  .organ-card.card-wrong {
+    background: #fef2f2;
+    border-color: #ef4444;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
+    animation: wrongShake 0.4s ease;
   }
 
   .organ-visual {
@@ -614,6 +762,12 @@
     width: 100%;
     max-width: 500px;
     margin: 0 auto;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  .joint-area.fixed-glow {
+    border-color: #22c55e;
+    box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
   }
 
   .joint-area svg {
@@ -662,9 +816,9 @@
   }
 
   .step-badge.done {
-    background: #dcfce7;
-    color: #166534;
-    border-color: #22c55e;
+    background: #22c55e;
+    color: #ffffff;
+    border-color: #15803d;
   }
 
   .care-grid {
@@ -687,8 +841,19 @@
   }
 
   .care-item:hover { transform: translateY(-2px); border-color: var(--primary); }
-  .care-item.selected-good { background: #dcfce7; border-color: var(--success); color: #166534; }
-  .care-item.selected-bad { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+  .care-item.selected-good {
+    background: #22c55e;
+    border-color: #15803d;
+    color: #ffffff;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+    animation: correctPop 0.4s ease;
+  }
+  .care-item.selected-bad {
+    background: #ef4444;
+    border-color: #b91c1c;
+    color: #ffffff;
+    animation: wrongShake 0.4s ease;
+  }
   .care-emoji { font-size: 30px; display: block; margin-bottom: 4px; }
 
   .trophy {
@@ -697,7 +862,7 @@
     display: inline-block;
   }
 
-  /* ===== بهینه‌سازی اختصاصی برای صفحه گوشی بدون اسکرول اضافی ===== */
+  /* ===== بهینه‌سازی اختصاصی برای صفحه گوشی ===== */
   @media (max-width: 600px) {
     .game-container {
       padding: 8px 10px 10px;
@@ -705,11 +870,7 @@
       overflow-y: auto;
     }
 
-    .top-bar {
-      margin-bottom: 6px;
-      gap: 6px;
-    }
-
+    .top-bar { margin-bottom: 6px; gap: 6px; }
     .progress-wrap { height: 9px; }
     .score-badge { padding: 3px 9px; font-size: 11.5px; }
     .btn-fs { padding: 4px 8px; font-size: 11px; }
@@ -732,14 +893,12 @@
       margin-bottom: 6px;
       border-radius: 10px;
     }
-
     .teacher-banner span { padding: 2px 6px; }
 
     h1 { font-size: 16px; margin: 2px 0 3px; }
     h2 { font-size: 14.5px; margin: 2px 0 3px; }
     p { font-size: 11.5px; margin: 2px 0 5px; line-height: 1.45; }
 
-    /* ارتفاع هوشمند عکس‌ها روی گوشی */
     #page1 .visual-stage {
       height: 30dvh;
       max-height: 225px;
@@ -755,41 +914,17 @@
       border-radius: 16px;
     }
 
-    .wave-badge {
-      top: 8px;
-      left: 8px;
-      padding: 3px 8px;
-      font-size: 10.5px;
-    }
-
+    .wave-badge { top: 8px; left: 8px; padding: 3px 8px; font-size: 10.5px; }
     .wave-hand { font-size: 16px; }
 
-    .facts-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 5px;
-      margin-top: 5px;
-    }
+    .facts-grid { grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 5px; }
+    .fact-pill { padding: 5px 6px; font-size: 10.5px; line-height: 1.35; }
 
-    .fact-pill {
-      padding: 5px 6px;
-      font-size: 10.5px;
-      line-height: 1.35;
-    }
-
-    .name-input-box {
-      padding: 7px 10px;
-      margin: 6px auto 4px;
-    }
-
+    .name-input-box { padding: 7px 10px; margin: 6px auto 4px; }
     .name-input-box label { font-size: 11px; margin-bottom: 4px; }
     .name-input-box input { padding: 7px 10px; font-size: 13px; }
 
-    .btn {
-      padding: 8px 13px;
-      font-size: 12px;
-      border-radius: 10px;
-      margin: 3px;
-    }
+    .btn { padding: 8px 13px; font-size: 12px; border-radius: 10px; margin: 3px; }
 
     .arm-box { padding: 8px; margin-bottom: 6px; }
     .arm-box svg { max-height: 135px; }
@@ -802,23 +937,20 @@
     .joint-area { padding: 8px; }
     .joint-area svg { max-height: 125px; }
 
-    .care-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      margin: 6px 0;
-    }
-
+    .care-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; margin: 6px 0; }
     .care-item { padding: 8px 6px; font-size: 11.5px; }
     .care-emoji { font-size: 24px; margin-bottom: 2px; }
 
     .step-badge { font-size: 10px; padding: 3px 7px; }
     .nerve-tag { font-size: 9.5px; padding: 2px 6px; }
+    .fx-banner { font-size: 13px; padding: 8px 16px; }
   }
 </style>
 </head>
 <body>
 
 <div id="portalFlash" class="portal-flash"></div>
+<div id="topicFxLayer"></div>
 
 <div class="game-container">
   <div class="game-inner">
@@ -826,11 +958,11 @@
       <div class="progress-wrap">
         <div id="progressBar" class="progress-bar"></div>
       </div>
-      <div class="score-badge">⭐ امتیاز: <span id="scoreVal">0</span></div>
+      <div id="scoreBadge" class="score-badge">⭐ امتیاز: <span id="scoreVal">0</span></div>
       <button id="fsBtn" class="btn-fs" onclick="toggleFullScreen()">⛶ تمام صفحه</button>
     </div>
 
-    <div class="robot-box">
+    <div id="robotBox" class="robot-box">
       <svg class="robot-avatar" viewBox="0 0 100 100">
         <line x1="50" y1="8" x2="50" y2="22" stroke="#0284c7" stroke-width="4"/>
         <circle cx="50" cy="8" r="5" fill="#f59e0b"/>
@@ -881,7 +1013,7 @@
       <h2>💪 مرحله ۱: ماهیچه‌ها چطور استخوان را حرکت می‌دهند؟</h2>
       <p>روی دکمه‌های زیر بزن و ببین ماهیچه‌ی جلو و پشت بازو چطور کار می‌کنند!</p>
 
-      <div class="arm-box">
+      <div id="armBox" class="arm-box">
         <svg width="320" height="200" viewBox="0 0 300 190">
           <rect x="40" y="118" width="110" height="18" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
           <path id="biceps" d="M 55 116 Q 95 95 140 116 Z" fill="#f87171" stroke="#dc2626" stroke-width="2"/>
@@ -909,12 +1041,12 @@
       <button id="next2" class="btn btn-next" onclick="goToPage(3)">مرحله بعد: انواع ماهیچه‌ها ⬅️</button>
     </section>
 
-    <!-- صفحه ۳: ماهیچه‌های ارادی و غیرارادی (با تصویر سه‌بعدی معده) -->
+    <!-- صفحه ۳: ماهیچه‌های ارادی و غیرارادی -->
     <section id="page3" class="page">
       <h2>❤️ مرحله ۲: ماهیچه ارادی یا غیرارادی؟</h2>
       <p>تشخیص بده کدوم ماهیچه با خواست ما حرکت می‌کنه (ارادی) و کدوم خودکاره (غیرارادی)!</p>
 
-      <div class="organ-card">
+      <div id="organCard" class="organ-card">
         <div id="organVisual" class="organ-visual">
           <span class="emoji-big">❤️</span>
         </div>
@@ -923,31 +1055,29 @@
       </div>
 
       <div id="organButtons">
-        <button class="btn btn-option" onclick="answerOrgan('voluntary')">🖐️ ارادی (با خواست ما)</button>
-        <button class="btn btn-option" onclick="answerOrgan('involuntary')">⚙️ غیرارادی (خودکار)</button>
+        <button id="btnVoluntary" class="btn btn-option" onclick="answerOrgan('voluntary', this)">🖐️ ارادی (با خواست ما)</button>
+        <button id="btnInvoluntary" class="btn btn-option" onclick="answerOrgan('involuntary', this)">⚙️ غیرارادی (خودکار)</button>
       </div>
       <p id="organCounter" style="color:#64748b; margin-top:6px;">کارت ۱ از ۴</p>
 
       <button id="next3" class="btn btn-next" onclick="goToPage(4)">مرحله بعد: اسکلت درونی ⬅️</button>
     </section>
 
-    <!-- صفحه ۴: اسکلت سه‌بعدی واقعی با هات‌اسپات‌های درخشان -->
+    <!-- صفحه ۴: اسکلت درونی -->
     <section id="page4" class="page">
       <h2>🩻 مرحله ۳: به روبو نشون بده! (اسکلت درونی)</h2>
       <p id="skelMission" style="font-weight:bold; color:#7c3aed;">
         ماموریت ۱: روی استخوانی کلیک کن که از «مغز» محافظت می‌کند!
       </p>
 
-      <div class="visual-stage">
+      <div id="skelStage4" class="visual-stage">
         <img src="skeleton.jpeg" alt="اسکلت درونی انسان">
-        <!-- هات‌اسپات جمجمه -->
         <div id="part-skull" class="img-hotspot" title="جمجمه"
              style="top: 6%; left: 41%; width: 18%; height: 14%;"
-             onclick="clickSkeleton('skull')"></div>
-        <!-- هات‌اسپات قفسه سینه -->
+             onclick="clickSkeleton('skull', this)"></div>
         <div id="part-ribs" class="img-hotspot" title="قفسه سینه"
              style="top: 21%; left: 36%; width: 28%; height: 18%; border-radius: 30px;"
-             onclick="clickSkeleton('ribs')"></div>
+             onclick="clickSkeleton('ribs', this)"></div>
       </div>
 
       <div class="facts-grid">
@@ -958,7 +1088,7 @@
       <button id="next4" class="btn btn-next" onclick="goToPage(5)">مرحله بعد: اسکنر ایکس‌ری نخاع! ⬅️</button>
     </section>
 
-    <!-- صفحه ۵: دستگاه ایکس‌ری سه‌بعدی واقعی + اسکن لیزری -->
+    <!-- صفحه ۵: دستگاه ایکس‌ری -->
     <section id="page5" class="page">
       <h2>☢️ مرحله ۴: دستگاه ایکس‌ری! (ستون مهره‌ها و نخاع)</h2>
       <p id="xrayPrompt" style="font-weight:bold; color:#0284c7;">
@@ -968,7 +1098,6 @@
       <div id="xrayStage" class="visual-stage">
         <div class="xray-laser-once"></div>
         <img id="xrayImg" src="xray-spine.jpeg" alt="ایکس‌ری ستون مهره‌ها و نخاع">
-        <!-- هات‌اسپات نخاع درخشان وسط تصویر -->
         <div id="cordHotspot" class="cord-hotspot" title="نخاع" onclick="foundSpinalCord()"></div>
       </div>
 
@@ -988,7 +1117,7 @@
       <h2>🧩 مرحله ۵: چرا زانوی روبو صدا می‌ده؟ (مفصل و غضروف)</h2>
       <p>استخوان‌های ربات در محل <strong>مفصل</strong> دارند به هم ساییده می‌شوند! چه چیزی بین دو استخوان بذاریم؟</p>
 
-      <div class="joint-area">
+      <div id="jointArea" class="joint-area">
         <svg width="260" height="170" viewBox="0 0 260 170">
           <g id="boneTop" class="squeak">
             <rect x="112" y="10" width="36" height="58" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
@@ -1017,7 +1146,7 @@
       <button id="next6" class="btn btn-next" onclick="goToPage(7)">مرحله بعد: مغز و اعصاب ⬅️</button>
     </section>
 
-    <!-- صفحه ۷: مغز، نخاع و اعصاب روی تصویر سه‌بعدی واقعی -->
+    <!-- صفحه ۷: مغز، نخاع و اعصاب -->
     <section id="page7" class="page">
       <h2>🧠 مرحله ۶: پیام حرکت چطور به ماهیچه می‌رسه؟</h2>
       <p id="nerveStepText" style="font-weight:bold; color:#0284c7;">
@@ -1028,22 +1157,19 @@
         <div class="electric-flash"></div>
         <img src="nervous-body.jpeg" alt="سیستم عصبی مغز، نخاع و ماهیچه بازو">
 
-        <!-- گام ۱: مغز -->
         <div id="nSpot1" class="img-hotspot" title="مغز"
              style="top: 6%; left: 37%; width: 26%; height: 18%;"
-             onclick="clickNerve(1)"></div>
+             onclick="clickNerve(1, this)"></div>
         <span class="nerve-tag" style="top: 8%; right: 6%;">۱. 🧠 مغز</span>
 
-        <!-- گام ۲: نخاع -->
         <div id="nSpot2" class="img-hotspot" title="نخاع"
              style="top: 26%; left: 44%; width: 12%; height: 52%; border-radius: 24px;"
-             onclick="clickNerve(2)"></div>
+             onclick="clickNerve(2, this)"></div>
         <span class="nerve-tag" style="top: 42%; right: 6%;">۲. 🦴 نخاع</span>
 
-        <!-- گام ۳: عصب و ماهیچه بازو -->
         <div id="nSpot3" class="img-hotspot" title="عصب و ماهیچه بازو"
              style="top: 48%; left: 13%; width: 26%; height: 26%;"
-             onclick="clickNerve(3)"></div>
+             onclick="clickNerve(3, this)"></div>
         <span class="nerve-tag" style="bottom: 12%; left: 6%;">۳. ⚡ ماهیچه بازو</span>
       </div>
 
@@ -1062,11 +1188,11 @@
       <p><strong>۳ کار درست</strong> که باعث محکم شدن و سلامت استخوان‌ها می‌شود را انتخاب کن:</p>
 
       <div class="care-grid">
-        <div class="care-item" onclick="selectCare(this, true)">
+        <div class="care-item" onclick="selectCare(this, true, 'milk')">
           <span class="care-emoji">🥛</span>
           خوردن شیر و لبنیات
         </div>
-        <div class="care-item" onclick="selectCare(this, true)">
+        <div class="care-item" onclick="selectCare(this, true, 'sun')">
           <span class="care-emoji">☀️</span>
           نور خورشید (ویتامین D)
         </div>
@@ -1074,7 +1200,7 @@
           <span class="care-emoji">🎒</span>
           کوله‌پشتی روی یک شانه
         </div>
-        <div class="care-item" onclick="selectCare(this, true)">
+        <div class="care-item" onclick="selectCare(this, true, 'posture')">
           <span class="care-emoji">🪑</span>
           صاف نشستن پشت میز
         </div>
@@ -1091,7 +1217,7 @@
       <button id="next8" class="btn btn-next" onclick="goToPage(9)">دریافت مدال قهرمانی 🏆</button>
     </section>
 
-    <!-- صفحه ۹: پایان + جشن کاغذرنگی -->
+    <!-- صفحه ۹: پایان -->
     <section id="page9" class="page">
       <div class="trophy">🏆</div>
       <h1 id="finalTitle">آفرین دانشمند حرکت بدن!</h1>
@@ -1122,6 +1248,55 @@
     }
   }
 
+  /* افکت‌های تصویری اختصاصی بر اساس موضوع هر درس */
+  const topicEffects = {
+    muscle:    { emojis: ['💪', '⚡', '🦴'], text: '💪 قدرت کشش ماهیچه!', color: '#22c55e' },
+    heart:     { emojis: ['❤️', '💓', '⚙️'], text: '❤️ تپش خودکار قلب!', color: '#ef4444' },
+    hand:      { emojis: ['🖐️', '💪', '✨'], text: '🖐️ حرکت ارادی دست!', color: '#0ea5e9' },
+    stomach:   { emojis: ['🫧', '⚙️', '✨'], text: '🫧 گوارش خودکار معده!', color: '#f59e0b' },
+    run:       { emojis: ['🏃', '💨', '⚡'], text: '🏃 حرکت ارادی پا!', color: '#22c55e' },
+    skull:     { emojis: ['🛡️', '🧠', '🦴'], text: '🛡️ محافظت جمجمه از مغز!', color: '#0ea5e9' },
+    ribs:      { emojis: ['🛡️', '🫁', '❤️'], text: '🛡️ محافظت قفسه سینه!', color: '#22c55e' },
+    xray:      { emojis: ['☢️', '🦴', '✨'], text: '☢️ کشف نخاع در ستون مهره!', color: '#facc15' },
+    cartilage: { emojis: ['🟦', '✨', '🦴'], text: '🟦 بالشتک نرم غضروف!', color: '#38bdf8' },
+    brain:     { emojis: ['🧠', '⚡', '💡'], text: '🧠 صدور فرمان از مغز!', color: '#8b5cf6' },
+    spine:     { emojis: ['🦴', '⚡', '✨'], text: '⚡ عبور پیام از نخاع!', color: '#f59e0b' },
+    nerve:     { emojis: ['⚡', '💪', '🎉'], text: '⚡ حرکت ماهیچه با پیام عصبی!', color: '#22c55e' },
+    milk:      { emojis: ['🥛', '🦴', '✨'], text: '🥛 کلسیم برای استحکام استخوان!', color: '#22c55e' },
+    sun:       { emojis: ['☀️', '🦴', '✨'], text: '☀️ ویتامین D آفتاب!', color: '#f59e0b' },
+    posture:   { emojis: ['🪑', '🦴', '✅'], text: '🪑 ستون مهره‌های سالم!', color: '#22c55e' }
+  };
+
+  function showTopicEffect(type) {
+    const cfg = topicEffects[type] || { emojis: ['✅', '⭐', '✨'], text: '✅ آفرین! درست بود!', color: '#22c55e' };
+    const layer = document.getElementById('topicFxLayer');
+
+    const ring = document.createElement('div');
+    ring.className = 'fx-ring';
+    ring.style.borderColor = cfg.color;
+    layer.appendChild(ring);
+    setTimeout(() => ring.remove(), 900);
+
+    const banner = document.createElement('div');
+    banner.className = 'fx-banner';
+    banner.textContent = cfg.text;
+    layer.appendChild(banner);
+    setTimeout(() => banner.remove(), 1350);
+
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('div');
+      p.className = 'fx-particle';
+      p.textContent = cfg.emojis[i % cfg.emojis.length];
+      p.style.left = (25 + Math.random() * 50) + '%';
+      p.style.top = (45 + Math.random() * 20) + '%';
+      p.style.setProperty('--tx', (Math.random() * 200 - 100) + 'px');
+      p.style.setProperty('--ty', (-90 - Math.random() * 140) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 90 - 45) + 'deg');
+      layer.appendChild(p);
+      setTimeout(() => p.remove(), 1300);
+    }
+  }
+
   function toggleFullScreen() {
     const btn = document.getElementById('fsBtn');
     if (!document.fullscreenElement) {
@@ -1149,14 +1324,14 @@
     }
   }
 
-  function playTone(freq, duration = 0.14) {
+  function playTone(freq, duration = 0.14, type = 'sine') {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sine';
+      osc.type = type;
       osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.setValueAtTime(0.13, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -1165,16 +1340,35 @@
     } catch (e) {}
   }
 
+  function playSuccessSound() {
+    playTone(523, 0.12);
+    setTimeout(() => playTone(659, 0.12), 90);
+    setTimeout(() => playTone(784, 0.2), 180);
+  }
+
+  function playWrongSound() {
+    playTone(210, 0.18, 'sawtooth');
+    setTimeout(() => playTone(165, 0.22, 'sawtooth'), 130);
+  }
+
   function addScore(pts) {
     score += pts;
     document.getElementById('scoreVal').textContent = score;
-    playTone(660, 0.15);
+    const badge = document.getElementById('scoreBadge');
+    badge.classList.add('bump');
+    setTimeout(() => badge.classList.remove('bump'), 350);
+    playSuccessSound();
   }
 
   function say(text, type = '') {
     const el = document.getElementById('robotSpeech');
+    const box = document.getElementById('robotBox');
     el.textContent = text;
     el.className = 'robot-speech ' + type;
+    box.classList.remove('state-good', 'state-wrong');
+    void box.offsetWidth;
+    if (type === 'good') box.classList.add('state-good');
+    if (type === 'hint') box.classList.add('state-wrong');
   }
 
   function startPortalAdventure() {
@@ -1254,70 +1448,104 @@
     if (isCorrect) {
       muscleAnswered = true;
       btn.classList.add('correct');
+      document.getElementById('armBox').classList.add('power-glow');
+      flexArm();
       addScore(20);
+      showTopicEffect('muscle');
       fireConfetti();
-      say(`آفرین ${studentName} باهوش! ماهیچه‌ها فقط می‌تونن استخوان رو بکشن و هرگز هل نمی‌دن!`, 'good');
+      say(`✅ آفرین ${studentName} باهوش! ماهیچه‌ها فقط می‌تونن استخوان رو بکشن و هرگز هل نمی‌دن!`, 'good');
       document.getElementById('next2').classList.add('show');
     } else {
+      btn.classList.remove('wrong');
+      void btn.offsetWidth;
       btn.classList.add('wrong');
-      playTone(220, 0.2);
-      say(`${studentName} جان یه بار دیگه دکمه‌های بازو رو بزن و دقت کن! ماهیچه هیچ‌وقت هل نمی‌ده.`, 'hint');
+      playWrongSound();
+      say(`❌ اشتباه شد ${studentName} جان! یه بار دیگه دکمه‌های بازو رو بزن و دقت کن؛ ماهیچه هیچ‌وقت هل نمی‌ده.`, 'hint');
     }
   }
 
-  /* مرحله ۳: با عکس سه‌بعدی stomach.jpeg */
+  /* مرحله ۳: با واکنش سبز/قرمز و افکت موضوعی برای هر کارت */
   const organs = [
-    { visual: '<span class="emoji-big">❤️</span>', title: 'ماهیچه قلب', desc: 'می‌دونستی قلب هم یک ماهیچه است؟ آیا می‌تونی بهش بگی الان نتپه؟', type: 'involuntary', hint: 'وقتی خوابی هم قلبت خودش می‌تپه! پس غیرارادیه.' },
-    { visual: '<span class="emoji-big">💪</span>', title: 'ماهیچه دست', desc: 'وقتی می‌خوای مشق بنویسی یا لیوان برداری...', type: 'voluntary', hint: 'دستت با خواست خودت تکون می‌خوره، پس ارادیه!' },
-    { visual: '<img src="stomach.jpeg" alt="ماهیچه معده">', title: 'ماهیچه معده', desc: 'وقتی غذا می‌خوری، دیواره‌ی ماهیچه‌ای معده خودش غذا رو له و هضم می‌کنه.', type: 'involuntary', hint: 'معده بدون اینکه بهش دستور بدیم خودکار کار می‌کنه!' },
-    { visual: '<span class="emoji-big">🏃</span>', title: 'ماهیچه پا (دویدن)', desc: 'برای راه رفتن و شوت زدن به توپ...', type: 'voluntary', hint: 'تو خودت تصمیم می‌گیری کی بدوی، پس ارادیه!' }
+    { visual: '<span class="emoji-big">❤️</span>', title: 'ماهیچه قلب', desc: 'می‌دونستی قلب هم یک ماهیچه است؟ آیا می‌تونی بهش بگی الان نتپه؟', type: 'involuntary', fx: 'heart', hint: 'وقتی خوابی هم قلبت خودش می‌تپه! پس غیرارادیه.' },
+    { visual: '<span class="emoji-big">💪</span>', title: 'ماهیچه دست', desc: 'وقتی می‌خوای مشق بنویسی یا لیوان برداری...', type: 'voluntary', fx: 'hand', hint: 'دستت با خواست خودت تکون می‌خوره، پس ارادیه!' },
+    { visual: '<img src="stomach.jpeg" alt="ماهیچه معده">', title: 'ماهیچه معده', desc: 'وقتی غذا می‌خوری، دیواره‌ی ماهیچه‌ای معده خودش غذا رو له و هضم می‌کنه.', type: 'involuntary', fx: 'stomach', hint: 'معده بدون اینکه بهش دستور بدیم خودکار کار می‌کنه!' },
+    { visual: '<span class="emoji-big">🏃</span>', title: 'ماهیچه پا (دویدن)', desc: 'برای راه رفتن و شوت زدن به توپ...', type: 'voluntary', fx: 'run', hint: 'تو خودت تصمیم می‌گیری کی بدوی، پس ارادیه!' }
   ];
   let organIndex = 0;
+  let organLocked = false;
 
   function loadOrgan() {
     const o = organs[organIndex];
+    const card = document.getElementById('organCard');
+    card.classList.remove('card-correct', 'card-wrong');
+    document.getElementById('btnVoluntary').classList.remove('correct', 'wrong');
+    document.getElementById('btnInvoluntary').classList.remove('correct', 'wrong');
     document.getElementById('organVisual').innerHTML = o.visual;
     document.getElementById('organTitle').textContent = o.title;
     document.getElementById('organDesc').textContent = o.desc;
     document.getElementById('organCounter').textContent = `کارت ${organIndex + 1} از ${organs.length}`;
+    organLocked = false;
   }
 
-  function answerOrgan(choice) {
+  function answerOrgan(choice, btn) {
+    if (organLocked) return;
     const o = organs[organIndex];
+    const card = document.getElementById('organCard');
+
     if (choice === o.type) {
+      organLocked = true;
+      btn.classList.remove('wrong');
+      btn.classList.add('correct');
+      card.classList.remove('card-wrong');
+      card.classList.add('card-correct');
       addScore(15);
-      say(`عالیه ${studentName} جان! درست تشخیص دادی! ${o.hint}`, 'good');
+      showTopicEffect(o.fx);
+      say(`✅ عالیه ${studentName} جان! درست تشخیص دادی! ${o.hint}`, 'good');
+
       organIndex++;
       if (organIndex < organs.length) {
-        setTimeout(loadOrgan, 700);
+        setTimeout(loadOrgan, 1400);
       } else {
-        fireConfetti();
-        document.getElementById('organButtons').style.display = 'none';
-        document.getElementById('organTitle').textContent = `آفرین ${studentName}! همه کارت‌ها تمام شد 🎉`;
-        document.getElementById('organDesc').textContent = 'فرق ماهیچه ارادی و غیرارادی رو عالی یاد گرفتی.';
-        document.getElementById('organVisual').innerHTML = '<span class="emoji-big">🌟</span>';
-        document.getElementById('next3').classList.add('show');
+        setTimeout(() => {
+          fireConfetti();
+          document.getElementById('organButtons').style.display = 'none';
+          document.getElementById('organTitle').textContent = `آفرین ${studentName}! همه کارت‌ها تمام شد 🎉`;
+          document.getElementById('organDesc').textContent = 'فرق ماهیچه ارادی و غیرارادی رو عالی یاد گرفتی.';
+          document.getElementById('organVisual').innerHTML = '<span class="emoji-big">🌟</span>';
+          document.getElementById('next3').classList.add('show');
+        }, 1200);
       }
     } else {
-      playTone(220, 0.2);
-      say(`${studentName} جان دوباره فکر کن! ${o.hint}`, 'hint');
+      btn.classList.remove('wrong');
+      card.classList.remove('card-wrong');
+      void btn.offsetWidth;
+      btn.classList.add('wrong');
+      card.classList.add('card-wrong');
+      playWrongSound();
+      say(`❌ نه ${studentName} جان، دوباره فکر کن! ${o.hint}`, 'hint');
+      setTimeout(() => {
+        btn.classList.remove('wrong');
+        card.classList.remove('card-wrong');
+      }, 900);
     }
   }
 
   /* مرحله ۴: هات‌اسپات‌های اسکلت سه‌بعدی */
   const skelMissions = [
-    { target: 'skull', text: 'ماموریت ۱: روی استخوانی کلیک کن که از «مغز» محافظت می‌کند!', ok: 'درسته! جمجمه محکمه و مثل کلاه ایمنی از مغز محافظت می‌کنه!' },
-    { target: 'ribs', text: 'ماموریت ۲: حالا روی استخوانی کلیک کن که از «قلب و شش‌ها» محافظت می‌کند!', ok: 'آفرین! قفسه سینه از قلب و شش‌ها محافظت می‌کنه!' }
+    { target: 'skull', fx: 'skull', text: 'ماموریت ۱: روی استخوانی کلیک کن که از «مغز» محافظت می‌کند!', ok: 'درسته! جمجمه محکمه و مثل کلاه ایمنی از مغز محافظت می‌کنه!' },
+    { target: 'ribs', fx: 'ribs', text: 'ماموریت ۲: حالا روی استخوانی کلیک کن که از «قلب و شش‌ها» محافظت می‌کند!', ok: 'آفرین! قفسه سینه از قلب و شش‌ها محافظت می‌کنه!' }
   ];
   let skelStep = 0;
 
-  function clickSkeleton(part) {
+  function clickSkeleton(part, el) {
     if (skelStep >= skelMissions.length) return;
     const m = skelMissions[skelStep];
+    const stage = document.getElementById('skelStage4');
     if (part === m.target) {
       addScore(20);
-      document.getElementById('part-' + part).classList.add('found');
-      say(`${studentName} جان، ${m.ok}`, 'good');
+      el.classList.add('found');
+      showTopicEffect(m.fx);
+      say(`✅ ${studentName} جان، ${m.ok}`, 'good');
       skelStep++;
       if (skelStep < skelMissions.length) {
         document.getElementById('skelMission').textContent = skelMissions[skelStep].text;
@@ -1327,8 +1555,14 @@
         document.getElementById('next4').classList.add('show');
       }
     } else {
-      playTone(220, 0.2);
-      say(`نه ${studentName} جان، این یکی نبود! دوباره روی اسکلت دقت کن.`, 'hint');
+      el.classList.add('wrong-spot');
+      stage.classList.add('wrong-flash');
+      playWrongSound();
+      say(`❌ نه ${studentName} جان، این یکی نبود! دوباره روی اسکلت دقت کن.`, 'hint');
+      setTimeout(() => {
+        el.classList.remove('wrong-spot');
+        stage.classList.remove('wrong-flash');
+      }, 700);
     }
   }
 
@@ -1355,10 +1589,11 @@
     if (!xrayActive || cordFound) return;
     cordFound = true;
     addScore(25);
+    showTopicEffect('xray');
     fireConfetti();
     document.getElementById('cordHotspot').classList.add('found');
-    document.getElementById('xrayPrompt').textContent = 'آفرین! نخاع نرم و آسیب‌پذیر داخل لوله‌ی محکم ستون مهره‌ها محافظت می‌شود! ✨';
-    say(`ممنون ${studentName} جان! پس نخاع داخل سوراخ مهره‌های ستون فقراته تا ضربه نخوره!`, 'good');
+    document.getElementById('xrayPrompt').textContent = '✅ آفرین! نخاع نرم و آسیب‌پذیر داخل لوله‌ی محکم ستون مهره‌ها محافظت می‌شود! ✨';
+    say(`✅ ممنون ${studentName} جان! پس نخاع داخل سوراخ مهره‌های ستون فقراته تا ضربه نخوره!`, 'good');
     document.getElementById('next5').classList.add('show');
   }
 
@@ -1369,52 +1604,66 @@
     if (type === 'cartilage') {
       jointFixed = true;
       btn.classList.add('correct');
+      document.getElementById('jointArea').classList.add('fixed-glow');
       document.getElementById('cartilage-pad').classList.add('placed');
       document.getElementById('boneTop').classList.remove('squeak');
       document.getElementById('boneBottom').classList.remove('squeak');
       document.getElementById('squeakText').textContent = 'روان و نرم! ✨';
       document.getElementById('squeakText').setAttribute('fill', '#16a34a');
       addScore(25);
+      showTopicEffect('cartilage');
       fireConfetti();
-      say(`آخیش! دمت گرم ${studentName} جان! غضروف مثل بالشتک نرم بین دو استخوان قرار می‌گیره تا در مفصل به هم ساییده نشن!`, 'good');
+      say(`✅ آخیش! دمت گرم ${studentName} جان! غضروف مثل بالشتک نرم بین دو استخوان قرار می‌گیره تا در مفصل به هم ساییده نشن!`, 'good');
       document.getElementById('next6').classList.add('show');
     } else {
+      btn.classList.remove('wrong');
+      void btn.offsetWidth;
       btn.classList.add('wrong');
-      playTone(220, 0.2);
-      say(`وای نه ${studentName}! اگه چیز سفت یا چسب بذاریم استخوان‌ها نمی‌تونن راحت حرکت کنن. یه بافت نرم لازمه!`, 'hint');
+      playWrongSound();
+      say(`❌ وای نه ${studentName}! اگه چیز سفت یا چسب بذاریم استخوان‌ها نمی‌تونن راحت حرکت کنن. یه بافت نرم لازمه!`, 'hint');
     }
   }
 
-  /* مرحله ۷: مغز، نخاع و اعصاب روی تصویر سه‌بعدی */
+  /* مرحله ۷: مغز، نخاع و اعصاب */
   let nerveStep = 1;
-  function clickNerve(num) {
+  function clickNerve(num, el) {
+    const stage = document.getElementById('nerveStage');
     if (num !== nerveStep) {
-      playTone(220, 0.2);
-      say(`${studentName} جان به ترتیب پیش برو! اول مغز دستور می‌ده، بعد نخاع کمک می‌کنه و بعد عصب‌ها پیام رو به ماهیچه می‌رسونن.`, 'hint');
+      el.classList.add('wrong-spot');
+      stage.classList.add('wrong-flash');
+      playWrongSound();
+      say(`❌ ${studentName} جان به ترتیب پیش برو! اول مغز دستور می‌ده، بعد نخاع کمک می‌کنه و بعد عصب‌ها پیام رو به ماهیچه می‌رسونن.`, 'hint');
+      setTimeout(() => {
+        el.classList.remove('wrong-spot');
+        stage.classList.remove('wrong-flash');
+      }, 700);
       return;
     }
     if (num === 1) {
       addScore(15);
-      document.getElementById('nSpot1').classList.add('found');
+      el.classList.add('found');
       document.getElementById('badge1').classList.add('done');
+      showTopicEffect('brain');
       document.getElementById('nerveStepText').textContent = 'گام ۲: حالا روی «نخاع» در وسط بدن کلیک کن تا پیام به سمت دست هدایت بشه!';
-      say(`آفرین ${studentName}! مغز فرمانده بدنه و دستور حرکت رو فرستاد سمت نخاع!`, 'good');
+      say(`✅ آفرین ${studentName}! مغز فرمانده بدنه و دستور حرکت رو فرستاد سمت نخاع!`, 'good');
       nerveStep = 2;
     } else if (num === 2) {
       addScore(15);
-      document.getElementById('nSpot2').classList.add('found');
+      el.classList.add('found');
       document.getElementById('badge2').classList.add('done');
+      showTopicEffect('spine');
       document.getElementById('nerveStepText').textContent = 'گام ۳: حالا روی «ماهیچه بازو» کلیک کن تا پیام برسه و حرکت انجام بشه!';
-      say(`عالیه ${studentName} جان! نخاع پیام رو دریافت کرد و از طریق رشته‌های عصبی فرستاد به سمت بازو!`, 'good');
+      say(`✅ عالیه ${studentName} جان! نخاع پیام رو دریافت کرد و از طریق رشته‌های عصبی فرستاد به سمت بازو!`, 'good');
       nerveStep = 3;
     } else if (num === 3) {
       addScore(20);
-      fireConfetti();
-      document.getElementById('nSpot3').classList.add('found');
-      document.getElementById('nerveStage').classList.add('nerve-activated');
+      el.classList.add('found');
+      stage.classList.add('nerve-activated');
       document.getElementById('badge3').classList.add('done');
+      showTopicEffect('nerve');
+      fireConfetti();
       document.getElementById('nerveStepText').textContent = '🎉 پیام رسید، ماهیچه بازو منقبض شد و دست حرکت کرد!';
-      say(`واااو ${studentName} باهوش! عصب‌ها مثل سیم، فرمان مغز و نخاع رو به ماهیچه‌ها می‌رسونن تا بدن حرکت کنه!`, 'good');
+      say(`✅ واااو ${studentName} باهوش! عصب‌ها مثل سیم، فرمان مغز و نخاع رو به ماهیچه‌ها می‌رسونن تا بدن حرکت کنه!`, 'good');
       document.getElementById('next7').classList.add('show');
       nerveStep = 4;
     }
@@ -1422,22 +1671,25 @@
 
   /* مرحله ۸: مراقبت از بدن */
   let goodCareFound = 0;
-  function selectCare(el, isGood) {
-    if (el.classList.contains('selected-good') || el.classList.contains('selected-bad')) return;
+  function selectCare(el, isGood, fxType) {
+    if (el.classList.contains('selected-good')) return;
     if (isGood) {
       el.classList.add('selected-good');
       goodCareFound++;
       addScore(15);
-      say(`آفرین ${studentName} جان! (${goodCareFound} از ۳) این کار به سلامت و استحکام استخوان‌ها کمک می‌کنه!`, 'good');
+      showTopicEffect(fxType);
+      say(`✅ آفرین ${studentName} جان! (${goodCareFound} از ۳) این کار به سلامت و استحکام استخوان‌ها کمک می‌کنه!`, 'good');
       if (goodCareFound === 3) {
         fireConfetti();
-        say(`معرکه بود ${studentName}! روزی یک لیوان شیر، نور آفتاب و درست نشستن، استخوان‌ها رو قوی نگه می‌داره.`, 'good');
+        say(`🎉 معرکه بود ${studentName}! روزی یک لیوان شیر، نور آفتاب و درست نشستن، استخوان‌ها رو قوی نگه می‌داره.`, 'good');
         document.getElementById('next8').classList.add('show');
       }
     } else {
+      el.classList.remove('selected-bad');
+      void el.offsetWidth;
       el.classList.add('selected-bad');
-      playTone(220, 0.2);
-      say(`اوه نه ${studentName}! این کار به ستون مهره‌ها یا استخوان‌ها آسیب می‌زنه. یه گزینه سالم‌تر انتخاب کن!`, 'hint');
+      playWrongSound();
+      say(`❌ اوه نه ${studentName}! این کار به ستون مهره‌ها یا استخوان‌ها آسیب می‌زنه. یه گزینه سالم‌تر انتخاب کن!`, 'hint');
     }
   }
 </script>
