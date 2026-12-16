@@ -418,6 +418,85 @@
     transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), filter 0.8s ease, opacity 0.8s ease;
   }
 
+  /* قاب اختصاصی اسکلت نمای پشت (SVG) */
+  .back-svg-stage {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 320px;
+    margin: 8px auto;
+    border-radius: 22px;
+    background: radial-gradient(circle at 50% 45%, #0f172a 0%, #020617 100%);
+    border: 3px solid #38bdf8;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .back-svg-stage svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .spine-clickable {
+    cursor: pointer;
+    transition: filter 0.3s ease;
+  }
+
+  .spine-clickable:hover {
+    filter: drop-shadow(0 0 10px #facc15);
+  }
+
+  .spine-pulse-hint {
+    animation: spineBlink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes spineBlink {
+    0%, 100% { stroke: #38bdf8; fill: #e2e8f0; }
+    50% { stroke: #facc15; fill: #fef08a; }
+  }
+
+  .back-cord-glow {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    filter: drop-shadow(0 0 8px #facc15);
+  }
+
+  .back-svg-stage.revealed .back-cord-glow {
+    opacity: 1;
+    animation: cordPulse 1.3s ease-in-out infinite;
+  }
+
+  @keyframes cordPulse {
+    0%, 100% { stroke-width: 5; opacity: 0.85; }
+    50% { stroke-width: 7; opacity: 1; }
+  }
+
+  .vertebra-zoom-group {
+    opacity: 0;
+    transform: scale(0.75);
+    transform-origin: 335px 155px;
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+
+  .back-svg-stage.revealed .vertebra-zoom-group {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  #backQuizBox {
+    display: none;
+    margin-top: 6px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  #backQuizBox.show { display: block; }
+
   /* انیمیشن زنده و تنفس اسکلت اول */
   #skeletonStage img {
     animation: skeletonAlive 3.2s ease-in-out infinite;
@@ -530,7 +609,7 @@
     50% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); }
   }
 
-  /* افکت ایکس‌ری صفحه ۵ */
+  /* افکت ایکس‌ری */
   #xrayImg {
     filter: brightness(0.16) contrast(1.4) saturate(0.2) blur(3px);
   }
@@ -679,7 +758,7 @@
 
   #biceps, #triceps { transition: all 0.5s ease; }
 
-  /* کارت‌های ارادی و غیرارادی با عکس واقعی معده */
+  /* کارت‌های ارادی و غیرارادی */
   .organ-card {
     background: #fff7ed;
     border: 3px solid #fed7aa;
@@ -715,10 +794,7 @@
     animation: pulse 1.8s infinite;
   }
 
-  .organ-visual .emoji-big {
-    font-size: 72px;
-    line-height: 1;
-  }
+  .organ-visual .emoji-big { font-size: 72px; line-height: 1; }
 
   .organ-visual img {
     height: 126px;
@@ -770,11 +846,7 @@
     box-shadow: 0 0 24px rgba(34, 197, 94, 0.35);
   }
 
-  .joint-area svg {
-    max-width: 100%;
-    height: auto;
-    max-height: 160px;
-  }
+  .joint-area svg { max-width: 100%; height: auto; max-height: 160px; }
 
   .squeak { animation: shake 0.3s infinite; }
 
@@ -791,10 +863,7 @@
     transform-origin: center;
   }
 
-  #cartilage-pad.placed {
-    opacity: 1;
-    transform: scale(1);
-  }
+  #cartilage-pad.placed { opacity: 1; transform: scale(1); }
 
   .step-badges {
     display: flex;
@@ -914,6 +983,14 @@
       border-radius: 16px;
     }
 
+    .back-svg-stage {
+      height: 35dvh;
+      max-height: 265px;
+      min-height: 190px;
+      margin: 5px auto;
+      border-radius: 16px;
+    }
+
     .wave-badge { top: 8px; left: 8px; padding: 3px 8px; font-size: 10.5px; }
     .wave-hand { font-size: 16px; }
 
@@ -978,7 +1055,7 @@
       </div>
     </div>
 
-    <!-- صفحه ۱: اسکلت سه‌بعدی واقعی + افکت اسکن + تکان خوردن و دست تکان دادن -->
+    <!-- صفحه ۱: شروع -->
     <section id="page1" class="page active">
       <div class="teacher-banner">
         <span>👨‍🏫 طراح: سعید ولی‌پور</span>
@@ -1063,7 +1140,7 @@
       <button id="next3" class="btn btn-next" onclick="goToPage(4)">مرحله بعد: اسکلت درونی ⬅️</button>
     </section>
 
-    <!-- صفحه ۴: اسکلت درونی -->
+    <!-- صفحه ۴: اسکلت درونی (نمای روبه‌رو) -->
     <section id="page4" class="page">
       <h2>🩻 مرحله ۳: به روبو نشون بده! (اسکلت درونی)</h2>
       <p id="skelMission" style="font-weight:bold; color:#7c3aed;">
@@ -1085,12 +1162,144 @@
         <div class="fact-pill">۲. از اندام‌های حساس محافظت می‌کند</div>
       </div>
 
-      <button id="next4" class="btn btn-next" onclick="goToPage(5)">مرحله بعد: اسکنر ایکس‌ری نخاع! ⬅️</button>
+      <button id="next4" class="btn btn-next" onclick="goToPage(5)">مرحله بعد: نمای پشت اسکلت و نخاع! ⬅️</button>
     </section>
 
-    <!-- صفحه ۵: دستگاه ایکس‌ری -->
+    <!-- صفحه ۵ (جدید): اسکلت نمای پشت با طراحی SVG + برش بزرگ‌نمایی مهره و نخاع -->
     <section id="page5" class="page">
-      <h2>☢️ مرحله ۴: دستگاه ایکس‌ری! (ستون مهره‌ها و نخاع)</h2>
+      <h2>🦴 مرحله ۴: نمای پشت اسکلت! (ستون مهره‌ها و نخاع)</h2>
+      <p id="backSpinePrompt" style="font-weight:bold; color:#0284c7;">
+        روی «ستون مهره‌ها» در پشت اسکلت کلیک کن تا ببینیم نخاع دقیقاً کجا پنهان شده!
+      </p>
+
+      <div id="backSvgStage" class="back-svg-stage">
+        <svg viewBox="0 0 440 310" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="cordGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="60%" stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </radialGradient>
+            <linearGradient id="boneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#cbd5e1"/>
+              <stop offset="50%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- برچسب نمای پشت -->
+          <rect x="14" y="10" width="110" height="24" rx="12" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="69" y="26" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="bold">نمای پشت اسکلت</text>
+
+          <!-- اسکلت از نمای پشت (سمت چپ کادر) -->
+          <g transform="translate(15, 6)">
+            <!-- پشت جمجمه -->
+            <ellipse cx="125" cy="48" rx="28" ry="30" fill="url(#boneGrad)" stroke="#94a3b8" stroke-width="2.5"/>
+            <path d="M 105 64 Q 125 76 145 64" fill="none" stroke="#94a3b8" stroke-width="2"/>
+
+            <!-- قفسه سینه از پشت (دنده‌ها) -->
+            <g stroke="#94a3b8" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.72">
+              <path d="M 112 108 Q 74 114 78 134"/>
+              <path d="M 138 108 Q 176 114 172 134"/>
+              <path d="M 112 124 Q 70 132 76 152"/>
+              <path d="M 138 124 Q 180 132 174 152"/>
+              <path d="M 112 140 Q 74 148 82 166"/>
+              <path d="M 138 140 Q 176 148 168 166"/>
+              <path d="M 114 156 Q 82 164 90 178"/>
+              <path d="M 136 156 Q 168 164 160 178"/>
+            </g>
+
+            <!-- استخوان‌های کتف (شانه‌ها) از پشت -->
+            <path d="M 76 96 L 108 100 L 100 136 Q 82 126 76 96 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+            <path d="M 174 96 L 142 100 L 150 136 Q 168 126 174 96 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+
+            <!-- استخوان بازوها -->
+            <rect x="54" y="102" width="14" height="72" rx="7" transform="rotate(8 61 102)" fill="url(#boneGrad)" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="182" y="102" width="14" height="72" rx="7" transform="rotate(-8 189 102)" fill="url(#boneGrad)" stroke="#94a3b8" stroke-width="2"/>
+
+            <!-- استخوان لگن از پشت -->
+            <path d="M 92 222 Q 72 238 86 266 Q 108 274 116 254 L 134 254 Q 142 274 164 266 Q 178 238 158 222 Q 125 232 92 222 Z"
+                  fill="url(#boneGrad)" stroke="#64748b" stroke-width="2.5"/>
+            <!-- بالای استخوان ران -->
+            <rect x="92" y="264" width="16" height="34" rx="7" fill="url(#boneGrad)" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="142" y="264" width="16" height="34" rx="7" fill="url(#boneGrad)" stroke="#94a3b8" stroke-width="2"/>
+
+            <!-- گروه قابل کلیک ستون مهره‌ها -->
+            <g id="backSpineGroup" class="spine-clickable" onclick="revealBackSpine()">
+              <!-- ناحیه کلیک وسیع‌تر برای راحتی روی گوشی -->
+              <rect x="104" y="76" width="42" height="162" rx="16" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+              <!-- مهره‌های روی هم قرار گرفته -->
+              <g class="spine-pulse-hint" stroke-width="2">
+                <rect x="115" y="80"  width="20" height="10" rx="4"/>
+                <rect x="114" y="93"  width="22" height="11" rx="4"/>
+                <rect x="113" y="107" width="24" height="11" rx="4"/>
+                <rect x="113" y="121" width="24" height="11" rx="4"/>
+                <rect x="113" y="135" width="24" height="11" rx="4"/>
+                <rect x="113" y="149" width="24" height="11" rx="4"/>
+                <rect x="112" y="163" width="26" height="12" rx="4"/>
+                <rect x="112" y="178" width="26" height="12" rx="4"/>
+                <rect x="111" y="193" width="28" height="12" rx="4"/>
+                <rect x="111" y="208" width="28" height="12" rx="4"/>
+                <path d="M 112 223 L 138 223 L 125 244 Z"/>
+              </g>
+
+              <!-- رشته‌ی طلایی نخاع (پس از کلیک روشن می‌شود) -->
+              <line x1="125" y1="74" x2="125" y2="230" stroke="#facc15" stroke-width="5" stroke-linecap="round" class="back-cord-glow"/>
+            </g>
+
+            <!-- فلش راهنمای کلیک (قبل از کلیک) -->
+            <g id="spineClickHint">
+              <text x="125" y="292" text-anchor="middle" fill="#fde047" font-size="11.5" font-weight="bold">👆 روی ستون مهره‌ها کلیک کن</text>
+            </g>
+          </g>
+
+          <!-- خط اتصال و پنجره بزرگ‌نمایی یک مهره (برش از بالا) -->
+          <g class="vertebra-zoom-group">
+            <line x1="158" y1="155" x2="256" y2="155" stroke="#facc15" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <circle cx="155" cy="155" r="5" fill="#facc15"/>
+
+            <!-- دایره ذره‌بین -->
+            <circle cx="335" cy="155" r="82" fill="#0f172a" stroke="#facc15" stroke-width="3.5"/>
+            <text x="335" y="96" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">بزرگ‌نمایی یک مهره</text>
+
+            <!-- شکل استخوان یک مهره از بالا (دارای سوراخ وسط) -->
+            <path d="M 335 112
+                     C 365 112, 378 134, 372 154
+                     L 388 164 L 372 174
+                     C 366 186, 352 192, 342 192
+                     L 335 208 L 328 192
+                     C 318 192, 304 186, 298 174
+                     L 282 164 L 298 154
+                     C 292 134, 305 112, 335 112 Z"
+                  fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+
+            <!-- سوراخ وسط مهره -->
+            <circle cx="335" cy="160" r="19" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+
+            <!-- نخاع طلایی داخل سوراخ مهره -->
+            <circle cx="335" cy="160" r="10" fill="url(#cordGrad)"/>
+
+            <!-- برچسب‌های توضیحی روی ذره‌بین -->
+            <text x="335" y="224" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="bold">سوراخ وسط مهره</text>
+            <text x="335" y="256" text-anchor="middle" fill="#facc15" font-size="12" font-weight="bold">✨ نخاع درون لوله مهره‌هاست</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- سؤال تأییدی پس از مشاهده برش مهره -->
+      <div id="backQuizBox">
+        <p><strong>سوال روبو:</strong> نخاع نرم و آسیب‌پذیر در بدن کجا محافظت می‌شود؟</p>
+        <button class="btn btn-option" onclick="checkBackSpineQuiz(true, this)">درون سوراخ و لوله‌ی استخوانی ستون مهره‌ها</button>
+        <button class="btn btn-option" onclick="checkBackSpineQuiz(false, this)">روی پوست کمر و بیرون از استخوان‌ها</button>
+      </div>
+
+      <button id="next5" class="btn btn-next" onclick="goToPage(6)">مرحله بعد: اسکنر ایکس‌ری نخاع! ⬅️</button>
+    </section>
+
+    <!-- صفحه ۶: دستگاه ایکس‌ری -->
+    <section id="page6" class="page">
+      <h2>☢️ مرحله ۵: دستگاه ایکس‌ری! (ستون مهره‌ها و نخاع)</h2>
       <p id="xrayPrompt" style="font-weight:bold; color:#0284c7;">
         اول دکمه «اسکن ایکس‌ری» را بزن تا داخل بدن و ستون فقرات دیده بشه!
       </p>
@@ -1109,12 +1318,12 @@
         <div class="fact-pill">هر مهره یک سوراخ دارد؛ از روی هم قرار گرفتن مهره‌ها لوله‌ای ساخته می‌شود که «نخاع» درون آن است!</div>
       </div>
 
-      <button id="next5" class="btn btn-next" onclick="goToPage(6)">مرحله بعد: مفصل و غضروف ⬅️</button>
+      <button id="next6" class="btn btn-next" onclick="goToPage(7)">مرحله بعد: مفصل و غضروف ⬅️</button>
     </section>
 
-    <!-- صفحه ۶: مفصل و غضروف -->
-    <section id="page6" class="page">
-      <h2>🧩 مرحله ۵: چرا زانوی روبو صدا می‌ده؟ (مفصل و غضروف)</h2>
+    <!-- صفحه ۷: مفصل و غضروف -->
+    <section id="page7" class="page">
+      <h2>🧩 مرحله ۶: چرا زانوی روبو صدا می‌ده؟ (مفصل و غضروف)</h2>
       <p>استخوان‌های ربات در محل <strong>مفصل</strong> دارند به هم ساییده می‌شوند! چه چیزی بین دو استخوان بذاریم؟</p>
 
       <div id="jointArea" class="joint-area">
@@ -1143,12 +1352,12 @@
         </div>
       </div>
 
-      <button id="next6" class="btn btn-next" onclick="goToPage(7)">مرحله بعد: مغز و اعصاب ⬅️</button>
+      <button id="next7" class="btn btn-next" onclick="goToPage(8)">مرحله بعد: مغز و اعصاب ⬅️</button>
     </section>
 
-    <!-- صفحه ۷: مغز، نخاع و اعصاب -->
-    <section id="page7" class="page">
-      <h2>🧠 مرحله ۶: پیام حرکت چطور به ماهیچه می‌رسه؟</h2>
+    <!-- صفحه ۸: مغز، نخاع و اعصاب -->
+    <section id="page8" class="page">
+      <h2>🧠 مرحله ۷: پیام حرکت چطور به ماهیچه می‌رسه؟</h2>
       <p id="nerveStepText" style="font-weight:bold; color:#0284c7;">
         گام ۱: اول روی «مغز» درون سر کلیک کن تا دستور حرکت دست صادر بشه!
       </p>
@@ -1179,12 +1388,12 @@
         <span id="badge3" class="step-badge">۳. حرکت ماهیچه</span>
       </div>
 
-      <button id="next7" class="btn btn-next" onclick="goToPage(8)">مرحله آخر: مراقبت از بدن ⬅️</button>
+      <button id="next8" class="btn btn-next" onclick="goToPage(9)">مرحله آخر: مراقبت از بدن ⬅️</button>
     </section>
 
-    <!-- صفحه ۸: مراقبت از بدن -->
-    <section id="page8" class="page">
-      <h2>🏥 مرحله ۷: پزشک کوچولو! (مراقبت از بدن)</h2>
+    <!-- صفحه ۹: مراقبت از بدن -->
+    <section id="page9" class="page">
+      <h2>🏥 مرحله ۸: پزشک کوچولو! (مراقبت از بدن)</h2>
       <p><strong>۳ کار درست</strong> که باعث محکم شدن و سلامت استخوان‌ها می‌شود را انتخاب کن:</p>
 
       <div class="care-grid">
@@ -1214,14 +1423,14 @@
         </div>
       </div>
 
-      <button id="next8" class="btn btn-next" onclick="goToPage(9)">دریافت مدال قهرمانی 🏆</button>
+      <button id="next9" class="btn btn-next" onclick="goToPage(10)">دریافت مدال قهرمانی 🏆</button>
     </section>
 
-    <!-- صفحه ۹: پایان -->
-    <section id="page9" class="page">
+    <!-- صفحه ۱۰: پایان -->
+    <section id="page10" class="page">
       <div class="trophy">🏆</div>
       <h1 id="finalTitle">آفرین دانشمند حرکت بدن!</h1>
-      <p id="finalDesc">تو به روبو همه چیز را درباره ماهیچه‌ها، اسکلت درونی، ایکس‌ری ستون مهره‌ها و نخاع، مفصل و غضروف، مغز و اعصاب یاد دادی!</p>
+      <p id="finalDesc">تو به روبو همه چیز را درباره ماهیچه‌ها، اسکلت درونی، ستون مهره‌ها و نخاع، مفصل و غضروف، مغز و اعصاب یاد دادی!</p>
       <div class="score-badge" style="display:inline-block; font-size:16px; padding:8px 20px; margin:10px 0;">
         امتیاز نهایی: <span id="finalScore">0</span> ⭐
       </div>
@@ -1236,7 +1445,7 @@
 <script>
   let score = 0;
   let studentName = 'دانشمند کوچولو';
-  const totalPages = 9;
+  const totalPages = 10;
 
   function fireConfetti(big = false) {
     if (typeof confetti === 'function') {
@@ -1257,7 +1466,8 @@
     run:       { emojis: ['🏃', '💨', '⚡'], text: '🏃 حرکت ارادی پا!', color: '#22c55e' },
     skull:     { emojis: ['🛡️', '🧠', '🦴'], text: '🛡️ محافظت جمجمه از مغز!', color: '#0ea5e9' },
     ribs:      { emojis: ['🛡️', '🫁', '❤️'], text: '🛡️ محافظت قفسه سینه!', color: '#22c55e' },
-    xray:      { emojis: ['☢️', '🦴', '✨'], text: '☢️ کشف نخاع در ستون مهره!', color: '#facc15' },
+    spineTube: { emojis: ['🦴', '🛡️', '✨'], text: '🦴 حفاظت ستون مهره‌ها از نخاع!', color: '#facc15' },
+    xray:      { emojis: ['☢️', '🦴', '✨'], text: '☢️ کشف نخاع در دستگاه ایکس‌ری!', color: '#facc15' },
     cartilage: { emojis: ['🟦', '✨', '🦴'], text: '🟦 بالشتک نرم غضروف!', color: '#38bdf8' },
     brain:     { emojis: ['🧠', '⚡', '💡'], text: '🧠 صدور فرمان از مغز!', color: '#8b5cf6' },
     spine:     { emojis: ['🦴', '⚡', '✨'], text: '⚡ عبور پیام از نخاع!', color: '#f59e0b' },
@@ -1404,24 +1614,25 @@
       2: `خوش اومدی ${studentName} جان! اول دکمه‌های بازو رو امتحان کن تا ببینی ماهیچه چطور کار می‌کنه.`,
       3: `${studentName} جان، حالا نوبت شناخت ماهیچه‌های ارادی و غیرارادیه! به من کمک کن کارت‌ها رو دسته‌بندی کنم.`,
       4: `${studentName}، این اسکلت درونی بدنه! روی قسمت‌هایی که می‌گم کلیک کن!`,
-      5: `آخ‌جون ${studentName} جان! رسیدیم به دستگاه ایکس‌ری! دکمه ایکس‌ری رو بزن تا ستون مهره‌ها و نخاع رو ببینیم!`,
-      6: `آخ ${studentName}! زانوم صدا می‌ده! استخوان‌هام در مفصل دارن به هم ساییده می‌شن. چیکار کنم؟`,
-      7: `${studentName} جان، وقتی می‌خوام دستم رو خم کنم، دستور چطوری به ماهیچه می‌رسه؟ به ترتیب روی نقاط درخشان کلیک کن!`,
-      8: `بریم مرحله آخر ${studentName}! برای اینکه استخوان‌هامون محکم بمونن، ۳ تا کار درست رو انتخاب کن!`,
-      9: `هورااا ${studentName} جان! تو واقعاً عالی بودی! من الان همه‌ی درس حرکت بدن رو از تو یاد گرفتم!`
+      5: `حالا اسکلت رو برگردوندیم به پشت ${studentName} جان! روی ستون مهره‌ها کلیک کن تا ببینیم نخاع کجا قایم شده!`,
+      6: `آخ‌جون ${studentName} جان! حالا که محل نخاع رو یاد گرفتی، دکمه ایکس‌ری رو بزن و پیداش کن!`,
+      7: `آخ ${studentName}! زانوم صدا می‌ده! استخوان‌هام در مفصل دارن به هم ساییده می‌شن. چیکار کنم؟`,
+      8: `${studentName} جان، وقتی می‌خوام دستم رو خم کنم، دستور چطوری به ماهیچه می‌رسه؟ به ترتیب روی نقاط درخشان کلیک کن!`,
+      9: `بریم مرحله آخر ${studentName}! برای اینکه استخوان‌هامون محکم بمونن، ۳ تا کار درست رو انتخاب کن!`,
+      10: `هورااا ${studentName} جان! تو واقعاً عالی بودی! من الان همه‌ی درس حرکت بدن رو از تو یاد گرفتم!`
     };
     if (intros[num]) say(intros[num]);
 
-    if (num === 9) {
+    if (num === 10) {
       document.getElementById('finalTitle').textContent = `آفرین ${studentName} قهرمان حرکت بدن!`;
-      document.getElementById('finalDesc').textContent = `${studentName} جان، تو به روبو همه چیز را درباره ماهیچه‌ها، اسکلت درونی، ایکس‌ری ستون مهره‌ها و نخاع، مفصل و غضروف، مغز و اعصاب یاد دادی!`;
+      document.getElementById('finalDesc').textContent = `${studentName} جان، تو به روبو همه چیز را درباره ماهیچه‌ها، اسکلت درونی، ستون مهره‌ها و نخاع، مفصل و غضروف، مغز و اعصاب یاد دادی!`;
       document.getElementById('finalScore').textContent = score;
       fireConfetti(true);
       setTimeout(() => fireConfetti(true), 600);
     }
   }
 
-  /* مرحله ۲ */
+  /* مرحله ۲: ماهیچه بازو */
   function flexArm() {
     playTone(520, 0.1);
     document.getElementById('forearm-group').style.transform = 'rotate(-75deg)';
@@ -1464,7 +1675,7 @@
     }
   }
 
-  /* مرحله ۳: با واکنش سبز/قرمز و افکت موضوعی برای هر کارت */
+  /* مرحله ۳: ارادی و غیرارادی */
   const organs = [
     { visual: '<span class="emoji-big">❤️</span>', title: 'ماهیچه قلب', desc: 'می‌دونستی قلب هم یک ماهیچه است؟ آیا می‌تونی بهش بگی الان نتپه؟', type: 'involuntary', fx: 'heart', hint: 'وقتی خوابی هم قلبت خودش می‌تپه! پس غیرارادیه.' },
     { visual: '<span class="emoji-big">💪</span>', title: 'ماهیچه دست', desc: 'وقتی می‌خوای مشق بنویسی یا لیوان برداری...', type: 'voluntary', fx: 'hand', hint: 'دستت با خواست خودت تکون می‌خوره، پس ارادیه!' },
@@ -1530,7 +1741,7 @@
     }
   }
 
-  /* مرحله ۴: هات‌اسپات‌های اسکلت سه‌بعدی */
+  /* مرحله ۴: اسکلت درونی روبه‌رو */
   const skelMissions = [
     { target: 'skull', fx: 'skull', text: 'ماموریت ۱: روی استخوانی کلیک کن که از «مغز» محافظت می‌کند!', ok: 'درسته! جمجمه محکمه و مثل کلاه ایمنی از مغز محافظت می‌کنه!' },
     { target: 'ribs', fx: 'ribs', text: 'ماموریت ۲: حالا روی استخوانی کلیک کن که از «قلب و شش‌ها» محافظت می‌کند!', ok: 'آفرین! قفسه سینه از قلب و شش‌ها محافظت می‌کنه!' }
@@ -1551,7 +1762,7 @@
         document.getElementById('skelMission').textContent = skelMissions[skelStep].text;
       } else {
         fireConfetti();
-        document.getElementById('skelMission').textContent = `عالی بود ${studentName}! حالا بریم سراغ دستگاه ایکس‌ری! ☢️`;
+        document.getElementById('skelMission').textContent = `عالی بود ${studentName}! حالا بیا اسکلت رو از پشت ببینیم! 🦴`;
         document.getElementById('next4').classList.add('show');
       }
     } else {
@@ -1566,7 +1777,42 @@
     }
   }
 
-  /* مرحله ۵: ایکس‌ری سه‌بعدی */
+  /* مرحله ۵ (جدید): نمای پشت اسکلت و تشریح مهره و نخاع */
+  let backSpineRevealed = false;
+  let backSpineAnswered = false;
+
+  function revealBackSpine() {
+    if (backSpineRevealed) return;
+    backSpineRevealed = true;
+    const stage = document.getElementById('backSvgStage');
+    stage.classList.add('revealed');
+    document.getElementById('spineClickHint').style.display = 'none';
+    document.getElementById('backQuizBox').classList.add('show');
+    document.getElementById('backSpinePrompt').textContent = 'نگاه کن! هر مهره وسطش سوراخ دارد و نخاع طلایی درون لوله‌ی مهره‌هاست!';
+    addScore(15);
+    say(`واو ${studentName} جان! به ذره‌بین نگاه کن؛ از روی هم قرار گرفتن مهره‌های سوراخ‌دار، لوله‌ای ساخته می‌شه که نخاع داخلش امن و محفوظ می‌مونه!`, 'good');
+  }
+
+  function checkBackSpineQuiz(isCorrect, btn) {
+    if (backSpineAnswered) return;
+    if (isCorrect) {
+      backSpineAnswered = true;
+      btn.classList.add('correct');
+      addScore(20);
+      showTopicEffect('spineTube');
+      fireConfetti();
+      say(`✅ آفرین ${studentName} باهوش! دقیقاً همین‌طوره؛ حالا آماده‌ای با دستگاه ایکس‌ری نخاع رو پیدا کنی!`, 'good');
+      document.getElementById('next5').classList.add('show');
+    } else {
+      btn.classList.remove('wrong');
+      void btn.offsetWidth;
+      btn.classList.add('wrong');
+      playWrongSound();
+      say(`❌ نه ${studentName} جان! به تصویر بزرگ‌نمایی مهره دقت کن؛ نخاع داخل سوراخ وسط مهره‌هاست.`, 'hint');
+    }
+  }
+
+  /* مرحله ۶: ایکس‌ری */
   let xrayActive = false;
   let cordFound = false;
 
@@ -1581,7 +1827,7 @@
 
     setTimeout(() => {
       stage.classList.add('xray-on');
-      document.getElementById('xrayPrompt').textContent = `واو ${studentName}! حالا روی «نخاع» (رشته طلایی درخشان وسط ستون مهره‌ها) کلیک کن و به روبو نشونش بده!`;
+      document.getElementById('xrayPrompt').textContent = `واو ${studentName}! حالا روی «نخاع» (رشته طلایی درخشان وسط ستون مهره‌ها) کلیک کن!`;
     }, 650);
   }
 
@@ -1594,10 +1840,10 @@
     document.getElementById('cordHotspot').classList.add('found');
     document.getElementById('xrayPrompt').textContent = '✅ آفرین! نخاع نرم و آسیب‌پذیر داخل لوله‌ی محکم ستون مهره‌ها محافظت می‌شود! ✨';
     say(`✅ ممنون ${studentName} جان! پس نخاع داخل سوراخ مهره‌های ستون فقراته تا ضربه نخوره!`, 'good');
-    document.getElementById('next5').classList.add('show');
+    document.getElementById('next6').classList.add('show');
   }
 
-  /* مرحله ۶: مفصل و غضروف */
+  /* مرحله ۷: مفصل و غضروف */
   let jointFixed = false;
   function placeJointPart(type, btn) {
     if (jointFixed) return;
@@ -1614,7 +1860,7 @@
       showTopicEffect('cartilage');
       fireConfetti();
       say(`✅ آخیش! دمت گرم ${studentName} جان! غضروف مثل بالشتک نرم بین دو استخوان قرار می‌گیره تا در مفصل به هم ساییده نشن!`, 'good');
-      document.getElementById('next6').classList.add('show');
+      document.getElementById('next7').classList.add('show');
     } else {
       btn.classList.remove('wrong');
       void btn.offsetWidth;
@@ -1624,7 +1870,7 @@
     }
   }
 
-  /* مرحله ۷: مغز، نخاع و اعصاب */
+  /* مرحله ۸: مغز، نخاع و اعصاب */
   let nerveStep = 1;
   function clickNerve(num, el) {
     const stage = document.getElementById('nerveStage');
@@ -1664,12 +1910,12 @@
       fireConfetti();
       document.getElementById('nerveStepText').textContent = '🎉 پیام رسید، ماهیچه بازو منقبض شد و دست حرکت کرد!';
       say(`✅ واااو ${studentName} باهوش! عصب‌ها مثل سیم، فرمان مغز و نخاع رو به ماهیچه‌ها می‌رسونن تا بدن حرکت کنه!`, 'good');
-      document.getElementById('next7').classList.add('show');
+      document.getElementById('next8').classList.add('show');
       nerveStep = 4;
     }
   }
 
-  /* مرحله ۸: مراقبت از بدن */
+  /* مرحله ۹: مراقبت از بدن */
   let goodCareFound = 0;
   function selectCare(el, isGood, fxType) {
     if (el.classList.contains('selected-good')) return;
@@ -1682,7 +1928,7 @@
       if (goodCareFound === 3) {
         fireConfetti();
         say(`🎉 معرکه بود ${studentName}! روزی یک لیوان شیر، نور آفتاب و درست نشستن، استخوان‌ها رو قوی نگه می‌داره.`, 'good');
-        document.getElementById('next8').classList.add('show');
+        document.getElementById('next9').classList.add('show');
       }
     } else {
       el.classList.remove('selected-bad');
