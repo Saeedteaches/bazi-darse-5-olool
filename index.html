@@ -18,27 +18,41 @@
 
   * { box-sizing: border-box; }
 
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
   body {
     font-family: Tahoma, 'Segoe UI', Arial, sans-serif;
     background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 50%, #e0f2fe 100%);
     color: var(--text);
-    margin: 0;
-    padding: 14px;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
+  /* تمام‌صفحه و منظم برای مانیتور و برد هوشمند */
   .game-container {
     width: 100%;
-    max-width: 800px;
+    min-height: 100vh;
     background: var(--card);
-    border-radius: 26px;
-    box-shadow: 0 20px 45px rgba(14, 165, 233, 0.18);
-    padding: 20px 24px 28px;
+    padding: 18px 28px 32px;
     position: relative;
-    overflow: hidden;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game-inner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
   /* کادر مشخصات آموزگار طراح */
@@ -52,7 +66,7 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     font-size: 14px;
     font-weight: bold;
     box-shadow: 0 6px 15px rgba(2, 132, 199, 0.25);
@@ -60,17 +74,17 @@
 
   .teacher-banner span {
     background: rgba(255, 255, 255, 0.18);
-    padding: 4px 10px;
+    padding: 4px 12px;
     border-radius: 10px;
   }
 
-  /* نوار پیشرفت و امتیاز */
+  /* نوار پیشرفت، امتیاز و دکمه تمام صفحه */
   .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
-    gap: 14px;
+    margin-bottom: 14px;
+    gap: 12px;
   }
 
   .progress-wrap {
@@ -100,6 +114,22 @@
     white-space: nowrap;
   }
 
+  .btn-fs {
+    background: #0f172a;
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-fs:hover { background: #1e293b; transform: translateY(-1px); }
+
   /* ربات راهنما */
   .robot-box {
     display: flex;
@@ -108,13 +138,13 @@
     background: #f8fafc;
     border: 2px solid #bae6fd;
     border-radius: 18px;
-    padding: 12px 16px;
-    margin-bottom: 18px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
   }
 
   .robot-avatar {
-    width: 66px;
-    height: 66px;
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
     animation: float 2.4s ease-in-out infinite;
   }
@@ -140,6 +170,7 @@
     display: none;
     animation: fadeIn 0.45s ease;
     text-align: center;
+    flex: 1;
   }
 
   .page.active { display: block; }
@@ -149,8 +180,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  h1 { font-size: 23px; color: var(--primary-dark); margin: 6px 0 10px; }
-  h2 { font-size: 19px; color: var(--primary-dark); margin: 4px 0 12px; }
+  h1 { font-size: 24px; color: var(--primary-dark); margin: 6px 0 10px; }
+  h2 { font-size: 20px; color: var(--primary-dark); margin: 4px 0 12px; }
 
   /* کادر ورود نام دانش‌آموز */
   .name-input-box {
@@ -158,8 +189,8 @@
     border: 2px dashed #38bdf8;
     border-radius: 16px;
     padding: 14px 16px;
-    margin: 16px auto 10px;
-    max-width: 420px;
+    margin: 14px auto 10px;
+    max-width: 440px;
   }
 
   .name-input-box label {
@@ -192,7 +223,7 @@
     background: var(--primary);
     color: #fff;
     border: none;
-    padding: 12px 22px;
+    padding: 12px 24px;
     border-radius: 14px;
     font-family: inherit;
     font-size: 15px;
@@ -210,7 +241,7 @@
     background: var(--success);
     box-shadow: 0 4px 0 #15803d;
     display: none;
-    margin-top: 16px;
+    margin-top: 14px;
   }
 
   .btn-next.show { display: inline-block; animation: pop 0.35s ease; }
@@ -242,35 +273,47 @@
     100% { transform: scale(1); }
   }
 
-  /* صحنه انیمیشن اسکلت و زوم جادویی */
-  .skeleton-stage {
-    background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 75%);
-    border-radius: 22px;
-    padding: 20px;
-    margin: 14px auto;
-    max-width: 440px;
+  /* صحنه هولوگرافیک آزمایشگاه (شبیه تصویر ارسالی) */
+  .holo-stage {
+    background: radial-gradient(ellipse at 50% 25%, #0e4a6e 0%, #07192f 55%, #020617 100%);
+    border-radius: 24px;
+    padding: 16px 20px 10px;
+    margin: 12px auto;
+    max-width: 480px;
     position: relative;
     overflow: hidden;
-    border: 3px solid #38bdf8;
-    box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+    border: 3px solid #22d3ee;
+    box-shadow: 0 0 32px rgba(34, 211, 238, 0.35), inset 0 0 40px rgba(6, 182, 212, 0.18);
   }
 
-  .portal-ring {
+  .holo-beam {
     position: absolute;
-    top: 50%;
+    top: 0;
     left: 50%;
-    width: 180px;
-    height: 180px;
-    border: 3px dashed rgba(56, 189, 248, 0.5);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    animation: spinRing 12s linear infinite;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(103, 232, 249, 0.28) 0%, rgba(34, 211, 238, 0.08) 60%, rgba(34, 211, 238, 0.22) 100%);
+    clip-path: polygon(22% 0%, 78% 0%, 96% 100%, 4% 100%);
     pointer-events: none;
   }
 
-  @keyframes spinRing {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
+  .holo-scan-wave {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    height: 26px;
+    background: linear-gradient(180deg, transparent, rgba(165, 243, 252, 0.65), rgba(255,255,255,0.9), rgba(34, 211, 238, 0.5), transparent);
+    filter: blur(2px);
+    animation: holoWave 3.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  @keyframes holoWave {
+    0% { top: 10%; opacity: 0.2; }
+    50% { top: 75%; opacity: 0.9; }
+    100% { top: 10%; opacity: 0.2; }
   }
 
   .skeleton-svg {
@@ -279,18 +322,9 @@
     transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.9s ease;
   }
 
-  .skeleton-stage.zooming .skeleton-svg {
+  .holo-stage.zooming .skeleton-svg {
     transform: scale(5.5);
     opacity: 0;
-  }
-
-  .skeleton-stage.zooming .portal-ring {
-    animation: portalExpand 0.9s ease forwards;
-  }
-
-  @keyframes portalExpand {
-    0% { transform: translate(-50%, -50%) scale(1); border-color: #38bdf8; opacity: 1; }
-    100% { transform: translate(-50%, -50%) scale(4); border-color: #ffffff; opacity: 0; }
   }
 
   .portal-flash {
@@ -305,23 +339,13 @@
 
   .portal-flash.active { opacity: 1; }
 
-  .wave-arm {
-    transform-origin: 138px 108px;
-    animation: wave 1.5s ease-in-out infinite;
+  .skeleton-float {
+    animation: skelFloat 2.8s ease-in-out infinite;
   }
 
-  @keyframes wave {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(-28deg); }
-  }
-
-  .skeleton-bounce {
-    animation: skelBounce 2.2s ease-in-out infinite;
-  }
-
-  @keyframes skelBounce {
+  @keyframes skelFloat {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-5px); }
   }
 
   /* شبیه‌ساز بازو */
@@ -330,7 +354,8 @@
     border-radius: 18px;
     padding: 15px;
     border: 2px dashed #cbd5e1;
-    margin-bottom: 14px;
+    margin: 0 auto 14px;
+    max-width: 520px;
   }
 
   #forearm-group {
@@ -344,43 +369,56 @@
   .organ-card {
     background: #fff7ed;
     border: 3px solid #fed7aa;
-    border-radius: 20px;
+    border-radius: 22px;
     padding: 20px;
-    max-width: 350px;
+    max-width: 390px;
     margin: 14px auto;
+    box-shadow: 0 10px 25px rgba(251, 146, 60, 0.14);
   }
 
-  .organ-icon {
-    font-size: 64px;
-    display: block;
-    margin-bottom: 8px;
-    animation: pulse 1.4s infinite;
+  .organ-visual {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    animation: pulse 1.8s infinite;
+  }
+
+  .organ-visual .emoji-big {
+    font-size: 72px;
+    line-height: 1;
   }
 
   @keyframes pulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.12); }
+    50% { transform: scale(1.07); }
   }
 
-  /* نقاط قابل کلیک اسکلت */
+  /* نقاط قابل کلیک اسکلت واقعی */
   .hotspot {
     cursor: pointer;
-    transition: all 0.25s;
+    transition: all 0.25s ease;
   }
 
   .hotspot:hover {
-    filter: drop-shadow(0 0 10px #38bdf8);
+    filter: drop-shadow(0 0 12px #38bdf8) brightness(1.15);
+  }
+
+  .hotspot.found path,
+  .hotspot.found ellipse,
+  .hotspot.found rect,
+  .hotspot.found circle {
+    stroke: #4ade80 !important;
   }
 
   .hotspot.found {
-    fill: #4ade80 !important;
-    stroke: #16a34a !important;
-    filter: drop-shadow(0 0 12px #22c55e);
+    filter: drop-shadow(0 0 14px #22c55e);
   }
 
   .facts-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 10px;
     margin-top: 14px;
   }
@@ -396,13 +434,13 @@
     line-height: 1.5;
   }
 
-  /* بخش ایکس‌ری (X-Ray) ستون مهره‌ها و نخاع */
+  /* بخش ایکس‌ری (X-Ray) هولوگرافیک */
   .xray-stage {
     position: relative;
-    background: #020617;
-    border-radius: 22px;
-    padding: 18px;
-    max-width: 420px;
+    background: radial-gradient(ellipse at center, #082f49 0%, #020617 85%);
+    border-radius: 24px;
+    padding: 14px 18px 8px;
+    max-width: 480px;
     margin: 12px auto;
     border: 3px solid #1e293b;
     overflow: hidden;
@@ -411,32 +449,31 @@
 
   .xray-stage.xray-on {
     border-color: #22d3ee;
-    box-shadow: 0 0 30px rgba(34, 211, 238, 0.45);
-    background: radial-gradient(circle at center, #083344 0%, #020617 80%);
+    box-shadow: 0 0 35px rgba(34, 211, 238, 0.5), inset 0 0 35px rgba(34, 211, 238, 0.2);
   }
 
   .scan-laser {
     position: absolute;
     left: 0;
     right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, transparent, #22d3ee, #ffffff, #22d3ee, transparent);
-    box-shadow: 0 0 18px #22d3ee;
-    top: -10px;
+    height: 14px;
+    background: linear-gradient(180deg, transparent, #22d3ee, #ffffff, #22d3ee, transparent);
+    box-shadow: 0 0 25px #22d3ee;
+    top: -15px;
     opacity: 0;
     pointer-events: none;
-    z-index: 5;
+    z-index: 6;
   }
 
   .xray-stage.scanning .scan-laser {
     opacity: 1;
-    animation: laserSweep 1.6s ease-in-out forwards;
+    animation: laserSweep 1.8s ease-in-out forwards;
   }
 
   @keyframes laserSweep {
-    0% { top: 0%; }
-    50% { top: 96%; }
-    100% { top: 0%; opacity: 0; }
+    0% { top: 4%; }
+    50% { top: 92%; }
+    100% { top: 4%; opacity: 0; }
   }
 
   #xray-internals {
@@ -453,16 +490,16 @@
   .spinal-cord-glow {
     cursor: pointer;
     filter: drop-shadow(0 0 8px #facc15);
-    animation: cordPulse 1.4s ease-in-out infinite;
+    animation: cordPulse 1.3s ease-in-out infinite;
   }
 
   .spinal-cord-glow:hover {
-    filter: drop-shadow(0 0 16px #fde047);
+    filter: drop-shadow(0 0 18px #fde047);
   }
 
   @keyframes cordPulse {
-    0%, 100% { stroke-opacity: 0.75; }
-    50% { stroke-opacity: 1; }
+    0%, 100% { opacity: 0.78; }
+    50% { opacity: 1; }
   }
 
   /* مفصل و غضروف */
@@ -471,6 +508,8 @@
     border-radius: 18px;
     padding: 15px;
     border: 2px solid #e2e8f0;
+    max-width: 540px;
+    margin: 0 auto;
   }
 
   .squeak { animation: shake 0.3s infinite; }
@@ -493,32 +532,119 @@
     transform: scale(1);
   }
 
-  /* شبکه عصبی */
-  .nerve-node { cursor: pointer; transition: all 0.3s; }
-  .nerve-node:hover { filter: drop-shadow(0 0 8px #f59e0b); }
-
-  .nerve-line {
-    stroke: #cbd5e1;
-    stroke-width: 6;
-    fill: none;
-    transition: stroke 0.5s;
+  /* مرحله ۷: شبیه‌ساز بصری پیام حرکت روی بدن کامل */
+  .nerve-stage {
+    background: radial-gradient(ellipse at top, #0f172a 0%, #020617 100%);
+    border: 3px solid #38bdf8;
+    border-radius: 22px;
+    padding: 14px;
+    max-width: 560px;
+    margin: 10px auto;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.25);
+    position: relative;
   }
 
-  .nerve-line.active-signal {
-    stroke: #f59e0b;
-    stroke-dasharray: 10;
-    animation: signalFlow 0.8s linear infinite;
+  .nerve-hotspot {
+    cursor: pointer;
+    transition: filter 0.25s;
+  }
+
+  .nerve-hotspot:hover {
+    filter: drop-shadow(0 0 12px #facc15);
+  }
+
+  .nerve-path {
+    fill: none;
+    stroke: #334155;
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke 0.4s;
+  }
+
+  .nerve-path.active-signal {
+    stroke: #facc15;
+    stroke-dasharray: 9 7;
+    filter: drop-shadow(0 0 8px #facc15);
+    animation: signalFlow 0.7s linear infinite;
   }
 
   @keyframes signalFlow {
-    from { stroke-dashoffset: 20; }
+    from { stroke-dashoffset: 32; }
     to { stroke-dashoffset: 0; }
+  }
+
+  /* انیمیشن حرکت بازوی بدن بعد از رسیدن پیام */
+  #moving-arm-upper {
+    transform-origin: 220px 128px;
+    transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  #moving-forearm {
+    transform-origin: 262px 175px;
+    transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .arm-lifted #moving-arm-upper {
+    transform: rotate(-28deg);
+  }
+
+  .arm-lifted #moving-forearm {
+    transform: rotate(-78deg);
+  }
+
+  #nerve-biceps {
+    transition: all 0.5s ease;
+  }
+
+  .arm-lifted #nerve-biceps {
+    fill: #ef4444;
+    filter: drop-shadow(0 0 12px #ef4444);
+  }
+
+  .motion-lines {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .arm-lifted .motion-lines {
+    opacity: 1;
+    animation: blinkMotion 0.8s ease-in-out infinite alternate;
+  }
+
+  @keyframes blinkMotion {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+
+  .step-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+
+  .step-badge {
+    background: rgba(30, 41, 59, 0.9);
+    color: #94a3b8;
+    border: 1.5px solid #334155;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+
+  .step-badge.done {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border-color: #22c55e;
   }
 
   /* مراقبت از بدن */
   .care-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
     gap: 12px;
     margin: 14px 0;
   }
@@ -545,8 +671,8 @@
     display: inline-block;
   }
 
-  @media (max-width: 520px) {
-    .game-container { padding: 14px; }
+  @media (max-width: 600px) {
+    .game-container { padding: 12px 14px 24px; }
     .robot-box { flex-direction: column; text-align: center; }
     .robot-speech { text-align: center; }
     .btn { padding: 10px 16px; font-size: 14px; }
@@ -559,373 +685,613 @@
 <div id="portalFlash" class="portal-flash"></div>
 
 <div class="game-container">
-  <!-- نوار بالا -->
-  <div class="top-bar">
-    <div class="progress-wrap">
-      <div id="progressBar" class="progress-bar"></div>
-    </div>
-    <div class="score-badge">⭐ امتیاز: <span id="scoreVal">0</span></div>
-  </div>
-
-  <!-- ربات راهنما -->
-  <div class="robot-box">
-    <svg class="robot-avatar" viewBox="0 0 100 100">
-      <line x1="50" y1="8" x2="50" y2="22" stroke="#0284c7" stroke-width="4"/>
-      <circle cx="50" cy="8" r="5" fill="#f59e0b"/>
-      <rect x="20" y="22" width="60" height="48" rx="14" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
-      <rect x="28" y="32" width="44" height="22" rx="8" fill="#0f172a"/>
-      <circle cx="40" cy="43" r="5" fill="#4ade80"/>
-      <circle cx="60" cy="43" r="5" fill="#4ade80"/>
-      <path d="M 40 60 Q 50 66 60 60" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <rect x="34" y="72" width="32" height="18" rx="6" fill="#0284c7"/>
-    </svg>
-    <div id="robotSpeech" class="robot-speech">
-      سلام دوست خوبم! من «روبو» هستم. اسمت رو پایین بنویس تا با هم وارد دنیای شگفت‌انگیز بدن انسان بشیم!
-    </div>
-  </div>
-
-  <!-- صفحه ۱: انیمیشن اسکلت + مشخصات طراح + ورود نام + زوم -->
-  <section id="page1" class="page active">
-    <div class="teacher-banner">
-      <span>👨‍🏫 طراح: سعید ولی‌پور</span>
-      <span>📚 آموزگار پایه پنجم</span>
-      <span>📍 شهرستان بیضا</span>
+  <div class="game-inner">
+    <!-- نوار بالا -->
+    <div class="top-bar">
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div class="score-badge">⭐ امتیاز: <span id="scoreVal">0</span></div>
+      <button id="fsBtn" class="btn-fs" onclick="toggleFullScreen()">⛶ تمام صفحه</button>
     </div>
 
-    <h1>🦴 درس ۵ علوم پنجم: حرکت بدن</h1>
-    <p>تا حالا فکر کردی چطوری دست و پات رو تکون می‌دی یا توپ شوت می‌زنی؟</p>
-
-    <div id="skeletonStage" class="skeleton-stage">
-      <div class="portal-ring"></div>
-      <svg width="210" height="220" viewBox="0 0 220 230" class="skeleton-svg skeleton-bounce">
-        <!-- جمجمه -->
-        <circle cx="110" cy="42" r="24" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5"/>
-        <circle cx="101" cy="40" r="5" fill="#0f172a"/>
-        <circle cx="119" cy="40" r="5" fill="#0f172a"/>
-        <rect x="103" y="54" width="14" height="7" rx="3" fill="#cbd5e1"/>
-        <!-- ستون مهره -->
-        <line x1="110" y1="66" x2="110" y2="140" stroke="#f8fafc" stroke-width="8" stroke-dasharray="7 4"/>
-        <!-- قفسه سینه -->
-        <ellipse cx="110" cy="96" rx="26" ry="22" fill="none" stroke="#f8fafc" stroke-width="5"/>
-        <line x1="88" y1="88" x2="132" y2="88" stroke="#f8fafc" stroke-width="4"/>
-        <line x1="86" y1="98" x2="134" y2="98" stroke="#f8fafc" stroke-width="4"/>
-        <line x1="90" y1="108" x2="130" y2="108" stroke="#f8fafc" stroke-width="4"/>
-        <!-- لگن -->
-        <ellipse cx="110" cy="144" rx="22" ry="10" fill="#f8fafc"/>
-        <!-- دست چپ -->
-        <line x1="82" y1="82" x2="56" y2="128" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="56" cy="132" r="6" fill="#38bdf8"/>
-        <!-- دست راست -->
-        <g class="wave-arm">
-          <line x1="138" y1="82" x2="168" y2="58" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="172" cy="54" r="6" fill="#38bdf8"/>
-        </g>
-        <!-- پاها -->
-        <line x1="98" y1="152" x2="90" y2="212" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
-        <line x1="122" y1="152" x2="130" y2="212" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="94" cy="182" r="5" fill="#38bdf8"/>
-        <circle cx="126" cy="182" r="5" fill="#38bdf8"/>
+    <!-- ربات راهنما -->
+    <div class="robot-box">
+      <svg class="robot-avatar" viewBox="0 0 100 100">
+        <line x1="50" y1="8" x2="50" y2="22" stroke="#0284c7" stroke-width="4"/>
+        <circle cx="50" cy="8" r="5" fill="#f59e0b"/>
+        <rect x="20" y="22" width="60" height="48" rx="14" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+        <rect x="28" y="32" width="44" height="22" rx="8" fill="#0f172a"/>
+        <circle cx="40" cy="43" r="5" fill="#4ade80"/>
+        <circle cx="60" cy="43" r="5" fill="#4ade80"/>
+        <path d="M 40 60 Q 50 66 60 60" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="34" y="72" width="32" height="18" rx="6" fill="#0284c7"/>
       </svg>
+      <div id="robotSpeech" class="robot-speech">
+        سلام دوست خوبم! من «روبو» هستم. اسمت رو پایین بنویس تا با هم وارد دنیای شگفت‌انگیز بدن انسان بشیم!
+      </div>
     </div>
 
-    <div class="facts-grid">
-      <div class="fact-pill">🦴 استخوان‌ها (قسمت سفت): به بدن شکل می‌دهند؛ بدون آن‌ها مثل خمیر پخش می‌شدیم!</div>
-      <div class="fact-pill">💪 ماهیچه‌ها (قسمت نرم): مثل موتور و باتری، قدرت حرکت استخوان‌ها را تأمین می‌کنند!</div>
-    </div>
+    <!-- صفحه ۱: اسکلت هولوگرافیک + مشخصات طراح + ورود نام + زوم -->
+    <section id="page1" class="page active">
+      <div class="teacher-banner">
+        <span>👨‍🏫 طراح: سعید ولی‌پور</span>
+        <span>📚 آموزگار پایه پنجم</span>
+        <span>📍 شهرستان بیضا</span>
+      </div>
 
-    <div class="name-input-box">
-      <label for="studentNameInput">🤖 اسمت چیه دانشمند کوچولو؟ بنویس تا روبو صدات کنه:</label>
-      <input type="text" id="studentNameInput" placeholder="مثلاً: امیرعلی، زهرا، محمد..." maxlength="25" oninput="previewName()">
-    </div>
+      <h1>🦴 درس ۵ علوم پنجم: حرکت بدن</h1>
+      <p>تا حالا فکر کردی چطوری دست و پات رو تکون می‌دی یا توپ شوت می‌زنی؟</p>
 
-    <button class="btn" onclick="startPortalAdventure()">ورود به دنیای درون بدن 🚀</button>
-  </section>
+      <div id="skeletonStage" class="holo-stage">
+        <div class="holo-beam"></div>
+        <div class="holo-scan-wave"></div>
+        <svg width="240" height="285" viewBox="0 0 260 320" class="skeleton-svg skeleton-float">
+          <defs>
+            <linearGradient id="boneGrad1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fffbeb"/>
+              <stop offset="60%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+            <radialGradient id="podiumGlow1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
 
-  <!-- صفحه ۲: ماهیچه‌ها چطور کار می‌کنند؟ -->
-  <section id="page2" class="page">
-    <h2>💪 مرحله ۱: ماهیچه‌ها چطور استخوان را حرکت می‌دهند؟</h2>
-    <p>روی دکمه‌های زیر بزن و ببین ماهیچه‌ی جلو و پشت بازو چطور کار می‌کنند!</p>
+          <!-- سکوی هولوگرام آزمایشگاه -->
+          <ellipse cx="130" cy="296" rx="82" ry="16" fill="url(#podiumGlow1)"/>
+          <ellipse cx="130" cy="296" rx="66" ry="11" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+          <ellipse cx="130" cy="294" rx="44" ry="7" fill="#06b6d4" opacity="0.45"/>
 
-    <div class="arm-box">
-      <svg width="300" height="190" viewBox="0 0 300 190">
-        <rect x="40" y="118" width="110" height="18" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-        <path id="biceps" d="M 55 116 Q 95 95 140 116 Z" fill="#f87171" stroke="#dc2626" stroke-width="2"/>
-        <path id="triceps" d="M 55 138 Q 95 155 140 138 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
-        <g id="forearm-group">
-          <rect x="148" y="118" width="105" height="16" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-          <circle cx="255" cy="126" r="11" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
-        </g>
-        <circle cx="150" cy="127" r="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
-        <text x="80" y="90" font-size="12" fill="#b91c1c" font-weight="bold">جلو بازو</text>
-        <text x="75" y="172" font-size="12" fill="#b91c1c" font-weight="bold">پشت بازو</text>
-      </svg>
+          <!-- هاله نیمه‌شفاف بدن -->
+          <path d="M130 14 C150 14 159 29 159 47 C159 58 153 66 146 72 L182 84 C193 90 198 106 202 146 L210 192 C211 200 201 204 196 196 L184 150 L176 122 L171 178 L166 286 L142 286 L136 196 L124 196 L118 286 L94 286 L89 178 L84 122 L76 150 L64 196 C59 204 49 200 50 192 L58 146 C62 106 67 90 78 84 L114 72 C107 66 101 58 101 47 C101 29 110 14 130 14 Z"
+                fill="rgba(56, 189, 248, 0.14)" stroke="rgba(103, 232, 249, 0.55)" stroke-width="1.8"/>
+
+          <!-- حلقه‌های نوری هولوگرافیک -->
+          <ellipse cx="130" cy="186" rx="74" ry="14" fill="none" stroke="#67e8f9" stroke-width="1.8" stroke-dasharray="28 10" opacity="0.7"/>
+          <ellipse cx="130" cy="252" rx="60" ry="10" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="18 12" opacity="0.6"/>
+
+          <!-- جمجمه آناتومیک -->
+          <path d="M130 20 C145 20 153 31 153 45 C153 54 148 60 144 63 L141 72 C137 75 123 75 119 72 L116 63 C112 60 107 54 107 45 C107 31 115 20 130 20 Z" fill="url(#boneGrad1)" stroke="#64748b" stroke-width="1.5"/>
+          <path d="M116 32 Q130 22 144 32" fill="none" stroke="#fda4af" stroke-width="2" opacity="0.55"/>
+          <ellipse cx="121" cy="46" rx="5.5" ry="6.5" fill="#0f172a"/>
+          <ellipse cx="139" cy="46" rx="5.5" ry="6.5" fill="#0f172a"/>
+          <path d="M130 51 L127 58 L133 58 Z" fill="#0f172a"/>
+          <path d="M121 65 L139 65 M124 63 L124 68 M128 63 L128 68 M132 63 L132 68 M136 63 L136 68" stroke="#334155" stroke-width="1.2"/>
+
+          <!-- ستون مهره‌ها -->
+          <g fill="url(#boneGrad1)" stroke="#64748b" stroke-width="1">
+            <rect x="125" y="75" width="10" height="6" rx="2"/>
+            <rect x="124" y="83" width="12" height="7" rx="2"/>
+            <rect x="124" y="92" width="12" height="7" rx="2"/>
+            <rect x="124" y="101" width="12" height="7" rx="2"/>
+            <rect x="124" y="110" width="12" height="7" rx="2"/>
+            <rect x="124" y="119" width="12" height="7" rx="2"/>
+            <rect x="124" y="128" width="12" height="7" rx="2"/>
+            <rect x="123" y="137" width="14" height="8" rx="2"/>
+            <rect x="123" y="147" width="14" height="8" rx="2"/>
+            <rect x="124" y="157" width="12" height="8" rx="2"/>
+          </g>
+
+          <!-- ترقوه و قفسه سینه -->
+          <path d="M96 86 Q113 80 128 86 M132 86 Q147 80 164 86" fill="none" stroke="url(#boneGrad1)" stroke-width="4" stroke-linecap="round"/>
+          <rect x="126.5" y="86" width="7" height="44" rx="3" fill="url(#boneGrad1)" stroke="#64748b" stroke-width="1"/>
+          <g fill="none" stroke="url(#boneGrad1)" stroke-width="3.6" stroke-linecap="round">
+            <path d="M126 92 C104 90 96 98 100 104"/>
+            <path d="M134 92 C156 90 164 98 160 104"/>
+            <path d="M126 101 C100 99 93 108 98 115"/>
+            <path d="M134 101 C160 99 167 108 162 115"/>
+            <path d="M126 110 C98 109 93 119 101 125"/>
+            <path d="M134 110 C162 109 167 119 159 125"/>
+            <path d="M126 120 C102 120 98 129 108 134"/>
+            <path d="M134 120 C158 120 162 129 152 134"/>
+            <path d="M126 130 C108 131 105 138 114 141"/>
+            <path d="M134 130 C152 131 155 138 146 141"/>
+          </g>
+
+          <!-- استخوان لگن -->
+          <path d="M102 164 C96 172 102 192 116 192 C123 192 126 184 130 184 C134 184 137 192 144 192 C158 192 164 172 158 164 C150 158 140 164 130 164 C120 164 110 158 102 164 Z"
+                fill="url(#boneGrad1)" stroke="#64748b" stroke-width="1.5"/>
+          <ellipse cx="114" cy="180" rx="5" ry="6" fill="#07192f"/>
+          <ellipse cx="146" cy="180" rx="5" ry="6" fill="#07192f"/>
+
+          <!-- دست‌ها -->
+          <g stroke="url(#boneGrad1)" stroke-linecap="round" fill="none">
+            <path d="M93 90 L79 134" stroke-width="6.5"/>
+            <path d="M77 138 L66 178" stroke-width="4.5"/>
+            <path d="M81 139 L70 179" stroke-width="3"/>
+            <path d="M167 90 L181 134" stroke-width="6.5"/>
+            <path d="M183 138 L194 178" stroke-width="4.5"/>
+            <path d="M179 139 L190 179" stroke-width="3"/>
+          </g>
+          <circle cx="93" cy="90" r="5" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="167" cy="90" r="5" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="79" cy="136" r="4" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.2"/>
+          <circle cx="181" cy="136" r="4" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.2"/>
+          <!-- پنجه دست‌ها -->
+          <path d="M66 180 L59 194 M68 181 L64 196 M70 181 L69 196 M72 180 L74 194" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+          <path d="M194 180 L201 194 M192 181 L196 196 M190 181 L191 196 M188 180 L186 194" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- پاها (ران، کشکک، ساق، کف پا) -->
+          <g stroke="url(#boneGrad1)" stroke-linecap="round" fill="none">
+            <path d="M111 190 L108 234" stroke-width="8"/>
+            <path d="M149 190 L152 234" stroke-width="8"/>
+            <path d="M108 242 L106 284" stroke-width="6"/>
+            <path d="M103 243 L102 283" stroke-width="2.5"/>
+            <path d="M152 242 L154 284" stroke-width="6"/>
+            <path d="M157 243 L158 283" stroke-width="2.5"/>
+          </g>
+          <ellipse cx="108" cy="238" rx="5.5" ry="6" fill="#fff" stroke="#38bdf8" stroke-width="1.5"/>
+          <ellipse cx="152" cy="238" rx="5.5" ry="6" fill="#fff" stroke="#38bdf8" stroke-width="1.5"/>
+          <ellipse cx="104" cy="288" rx="10" ry="4" fill="#e2e8f0"/>
+          <ellipse cx="156" cy="288" rx="10" ry="4" fill="#e2e8f0"/>
+        </svg>
+      </div>
+
+      <div class="facts-grid">
+        <div class="fact-pill">🦴 استخوان‌ها (قسمت سفت): به بدن شکل می‌دهند؛ بدون آن‌ها مثل خمیر پخش می‌شدیم!</div>
+        <div class="fact-pill">💪 ماهیچه‌ها (قسمت نرم): مثل موتور و باتری، قدرت حرکت استخوان‌ها را تأمین می‌کنند!</div>
+      </div>
+
+      <div class="name-input-box">
+        <label for="studentNameInput">🤖 اسمت چیه دانشمند کوچولو؟ بنویس تا روبو صدات کنه:</label>
+        <input type="text" id="studentNameInput" placeholder="مثلاً: امیرعلی، زهرا، محمد..." maxlength="25" oninput="previewName()">
+      </div>
+
+      <button class="btn" onclick="startPortalAdventure()">ورود به دنیای درون بدن 🚀</button>
+    </section>
+
+    <!-- صفحه ۲: ماهیچه‌ها چطور کار می‌کنند؟ -->
+    <section id="page2" class="page">
+      <h2>💪 مرحله ۱: ماهیچه‌ها چطور استخوان را حرکت می‌دهند؟</h2>
+      <p>روی دکمه‌های زیر بزن و ببین ماهیچه‌ی جلو و پشت بازو چطور کار می‌کنند!</p>
+
+      <div class="arm-box">
+        <svg width="320" height="200" viewBox="0 0 300 190">
+          <rect x="40" y="118" width="110" height="18" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <path id="biceps" d="M 55 116 Q 95 95 140 116 Z" fill="#f87171" stroke="#dc2626" stroke-width="2"/>
+          <path id="triceps" d="M 55 138 Q 95 155 140 138 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
+          <g id="forearm-group">
+            <rect x="148" y="118" width="105" height="16" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+            <circle cx="255" cy="126" r="11" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+          </g>
+          <circle cx="150" cy="127" r="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <text x="80" y="90" font-size="12" fill="#b91c1c" font-weight="bold">جلو بازو</text>
+          <text x="75" y="172" font-size="12" fill="#b91c1c" font-weight="bold">پشت بازو</text>
+        </svg>
+        <div>
+          <button class="btn btn-secondary" onclick="flexArm()">💪 جمع کردن بازو</button>
+          <button class="btn" onclick="extendArm()">✋ باز کردن دست</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <p><strong>سوال روبو:</strong> ماهیچه‌ها با استخوان چیکار می‌کنند؟</p>
+        <button class="btn btn-option" onclick="checkMusclePull(true, this)">فقط استخوان را به سمت خودشان می‌کشند</button>
+        <button class="btn btn-option" onclick="checkMusclePull(false, this)">استخوان را به جلو هل می‌دهند</button>
+      </div>
+
+      <button id="next2" class="btn btn-next" onclick="goToPage(3)">مرحله بعد: انواع ماهیچه‌ها ⬅️</button>
+    </section>
+
+    <!-- صفحه ۳: ماهیچه‌های ارادی و غیرارادی (با تصویر آناتومیک ماهیچه معده) -->
+    <section id="page3" class="page">
+      <h2>❤️ مرحله ۲: ماهیچه ارادی یا غیرارادی؟</h2>
+      <p>به روبو کمک کن تشخیص بده کدوم ماهیچه با خواست ما حرکت می‌کنه (ارادی) و کدوم خودش کار می‌کنه (غیرارادی)!</p>
+
+      <div class="organ-card">
+        <div id="organVisual" class="organ-visual">
+          <span class="emoji-big">❤️</span>
+        </div>
+        <h3 id="organTitle" style="margin:5px 0;">ماهیچه قلب</h3>
+        <p id="organDesc" style="font-size:14px; color:#475569;">می‌دونستی قلب هم یک ماهیچه است؟ آیا می‌تونی بهش بگی الان نتپه؟</p>
+      </div>
+
+      <div id="organButtons">
+        <button class="btn btn-option" onclick="answerOrgan('voluntary')">🖐️ ارادی (با خواست ما)</button>
+        <button class="btn btn-option" onclick="answerOrgan('involuntary')">⚙️ غیرارادی (خودکار)</button>
+      </div>
+      <p id="organCounter" style="font-size:13px; color:#64748b; margin-top:10px;">کارت ۱ از ۴</p>
+
+      <button id="next3" class="btn btn-next" onclick="goToPage(4)">مرحله بعد: اسکلت درونی ⬅️</button>
+    </section>
+
+    <!-- صفحه ۴: اسکلت درونی واقع‌گرا و هولوگرافیک -->
+    <section id="page4" class="page">
+      <h2>🩻 مرحله ۳: به روبو نشون بده! (اسکلت درونی)</h2>
+      <p id="skelMission" style="font-weight:bold; color:#7c3aed; font-size:16px;">
+        ماموریت ۱: روی استخوانی کلیک کن که از «مغز» محافظت می‌کند!
+      </p>
+
+      <div class="holo-stage" style="max-width:440px;">
+        <div class="holo-beam"></div>
+        <svg width="260" height="315" viewBox="0 0 260 320" class="skeleton-svg">
+          <defs>
+            <linearGradient id="boneGrad2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fefce8"/>
+              <stop offset="55%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </linearGradient>
+          </defs>
+
+          <!-- سکوی هولوگرام -->
+          <ellipse cx="130" cy="300" rx="70" ry="12" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+          <ellipse cx="130" cy="298" rx="46" ry="7" fill="#22d3ee" opacity="0.35"/>
+
+          <!-- کادرهای هولوگرافیک تزئینی کنار اسکلت -->
+          <rect x="12" y="28" width="46" height="62" rx="6" fill="rgba(6,182,212,0.1)" stroke="rgba(103,232,249,0.45)" stroke-width="1.2"/>
+          <line x1="18" y1="42" x2="50" y2="42" stroke="#67e8f9" stroke-width="1.5" opacity="0.6"/>
+          <line x1="18" y1="52" x2="44" y2="52" stroke="#67e8f9" stroke-width="1.5" opacity="0.4"/>
+          <circle cx="35" cy="70" r="10" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+          <!-- سایه شفاف بدن -->
+          <path d="M130 14 C150 14 159 29 159 47 C159 58 153 66 146 72 L182 84 C193 90 198 106 202 146 L210 192 C211 200 201 204 196 196 L184 150 L176 122 L171 178 L166 288 L142 288 L136 198 L124 198 L118 288 L94 288 L89 178 L84 122 L76 150 L64 196 C59 204 49 200 50 192 L58 146 C62 106 67 90 78 84 L114 72 C107 66 101 58 101 47 C101 29 110 14 130 14 Z"
+                fill="rgba(56, 189, 248, 0.1)" stroke="rgba(103, 232, 249, 0.4)" stroke-width="1.5"/>
+
+          <!-- ستون مهره -->
+          <g fill="url(#boneGrad2)" stroke="#64748b" stroke-width="1">
+            <rect x="125" y="75" width="10" height="6" rx="2"/>
+            <rect x="124" y="83" width="12" height="7" rx="2"/>
+            <rect x="124" y="137" width="12" height="8" rx="2"/>
+            <rect x="123" y="147" width="14" height="8" rx="2"/>
+            <rect x="124" y="157" width="12" height="8" rx="2"/>
+          </g>
+
+          <!-- بخش قابل کلیک ۱: جمجمه آناتومیک -->
+          <g id="part-skull" class="hotspot" onclick="clickSkeleton('skull')">
+            <circle cx="130" cy="46" r="32" fill="transparent"/>
+            <path d="M130 19 C146 19 155 31 155 46 C155 55 150 61 145 64 L142 74 C138 77 122 77 118 74 L115 64 C110 61 105 55 105 46 C105 31 114 19 130 19 Z"
+                  fill="url(#boneGrad2)" stroke="#38bdf8" stroke-width="2"/>
+            <!-- مغز محو پشت جمجمه -->
+            <path d="M115 34 Q122 24 130 29 Q138 24 145 34" fill="none" stroke="#f472b6" stroke-width="2.2" opacity="0.65"/>
+            <ellipse cx="120" cy="47" rx="6" ry="7" fill="#0f172a"/>
+            <ellipse cx="140" cy="47" rx="6" ry="7" fill="#0f172a"/>
+            <path d="M130 52 L127 59 L133 59 Z" fill="#0f172a"/>
+            <path d="M120 67 L140 67 M124 64 L124 70 M128 64 L128 70 M132 64 L132 70 M136 64 L136 70" stroke="#334155" stroke-width="1.3"/>
+          </g>
+
+          <!-- بخش قابل کلیک ۲: قفسه سینه آناتومیک -->
+          <g id="part-ribs" class="hotspot" onclick="clickSkeleton('ribs')">
+            <ellipse cx="130" cy="115" rx="40" ry="32" fill="rgba(56,189,248,0.08)"/>
+            <!-- ترقوه -->
+            <path d="M95 86 Q112 80 128 86 M132 86 Q148 80 165 86" fill="none" stroke="url(#boneGrad2)" stroke-width="4.2" stroke-linecap="round"/>
+            <!-- جناغ سینه -->
+            <rect x="126" y="86" width="8" height="46" rx="3.5" fill="url(#boneGrad2)" stroke="#38bdf8" stroke-width="1.3"/>
+            <!-- دنده‌ها -->
+            <g fill="none" stroke="url(#boneGrad2)" stroke-width="4" stroke-linecap="round">
+              <path d="M126 92 C102 90 94 98 99 105"/>
+              <path d="M134 92 C158 90 166 98 161 105"/>
+              <path d="M126 102 C97 100 91 110 97 117"/>
+              <path d="M134 102 C163 100 169 110 163 117"/>
+              <path d="M126 112 C95 111 91 122 100 128"/>
+              <path d="M134 112 C165 111 169 122 160 128"/>
+              <path d="M126 122 C100 122 97 132 108 137"/>
+              <path d="M134 122 C160 122 163 132 152 137"/>
+              <path d="M126 132 C107 133 105 140 115 143"/>
+              <path d="M134 132 C153 133 155 140 145 143"/>
+            </g>
+          </g>
+
+          <!-- لگن -->
+          <path d="M102 165 C96 173 102 193 116 193 C123 193 126 185 130 185 C134 185 137 193 144 193 C158 193 164 173 158 165 C150 159 140 165 130 165 C120 165 110 159 102 165 Z"
+                fill="url(#boneGrad2)" stroke="#64748b" stroke-width="1.5"/>
+          <ellipse cx="114" cy="181" rx="5" ry="6" fill="#07192f"/>
+          <ellipse cx="146" cy="181" rx="5" ry="6" fill="#07192f"/>
+
+          <!-- دست‌ها و پاها -->
+          <g stroke="url(#boneGrad2)" stroke-linecap="round" fill="none">
+            <path d="M93 90 L79 135" stroke-width="6.5"/>
+            <path d="M77 139 L66 179" stroke-width="4.5"/>
+            <path d="M81 140 L70 180" stroke-width="2.8"/>
+            <path d="M167 90 L181 135" stroke-width="6.5"/>
+            <path d="M183 139 L194 179" stroke-width="4.5"/>
+            <path d="M179 140 L190 180" stroke-width="2.8"/>
+            <path d="M111 191 L108 236" stroke-width="8"/>
+            <path d="M149 191 L152 236" stroke-width="8"/>
+            <path d="M108 244 L106 286" stroke-width="6"/>
+            <path d="M152 244 L154 286" stroke-width="6"/>
+          </g>
+          <ellipse cx="108" cy="240" rx="5.5" ry="6" fill="#fff" stroke="#38bdf8" stroke-width="1.4"/>
+          <ellipse cx="152" cy="240" rx="5.5" ry="6" fill="#fff" stroke="#38bdf8" stroke-width="1.4"/>
+          <ellipse cx="104" cy="290" rx="10" ry="4" fill="#e2e8f0"/>
+          <ellipse cx="156" cy="290" rx="10" ry="4" fill="#e2e8f0"/>
+        </svg>
+      </div>
+
+      <div class="facts-grid">
+        <div class="fact-pill">۱. به بدن شکل می‌دهد</div>
+        <div class="fact-pill">۲. از اندام‌های حساس محافظت می‌کند</div>
+        <div class="fact-pill">۳. به حرکت بدن کمک می‌کند</div>
+      </div>
+
+      <button id="next4" class="btn btn-next" onclick="goToPage(5)">مرحله بعد: اسکنر ایکس‌ری نخاع! ⬅️</button>
+    </section>
+
+    <!-- صفحه ۵: دستگاه ایکس‌ری هولوگرافیک (شبیه تصویر ارسالی) -->
+    <section id="page5" class="page">
+      <h2>☢️ مرحله ۴: دستگاه ایکس‌ری! (ستون مهره‌ها و نخاع)</h2>
+      <p id="xrayPrompt" style="font-weight:bold; color:#0284c7;">
+        اول دکمه «اسکن ایکس‌ری» را بزن تا داخل بدن و ستون فقرات دیده بشه!
+      </p>
+
+      <div id="xrayStage" class="xray-stage">
+        <div class="holo-beam"></div>
+        <div class="scan-laser"></div>
+        <svg width="280" height="315" viewBox="0 0 280 320" style="position:relative; z-index:2;">
+          <!-- سکوی اسکنر هولوگرافیک -->
+          <ellipse cx="140" cy="300" rx="80" ry="13" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/>
+          <ellipse cx="140" cy="298" rx="52" ry="8" fill="#06b6d4" opacity="0.4"/>
+
+          <!-- سایه بدن انسان در محفظه اسکن -->
+          <path d="M140 16 C160 16 170 31 170 49 C170 61 163 69 156 75 L194 89 C206 95 211 112 214 152 L222 198 C223 206 213 210 207 202 L195 154 L187 126 L181 182 L176 290 L151 290 L146 200 L134 200 L129 290 L104 290 L99 182 L93 126 L85 154 L73 202 C67 210 57 206 58 198 L66 152 C69 112 74 95 86 89 L124 75 C117 69 110 61 110 49 C110 31 120 16 140 16 Z"
+                fill="rgba(30, 58, 138, 0.35)" stroke="#38bdf8" stroke-width="2"/>
+
+          <!-- لایه ایکس‌ری هولوگرافیک -->
+          <g id="xray-internals">
+            <!-- حلقه‌های اسکن -->
+            <ellipse cx="140" cy="184" rx="78" ry="13" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="22 10" opacity="0.65"/>
+
+            <!-- جمجمه ایکس‌ری -->
+            <path d="M140 22 C154 22 162 32 162 46 C162 55 157 60 153 63 L150 72 C146 75 134 75 130 72 L127 63 C123 60 118 55 118 46 C118 32 126 22 140 22 Z"
+                  fill="rgba(34,211,238,0.18)" stroke="#67e8f9" stroke-width="1.8"/>
+            <ellipse cx="131" cy="46" rx="5" ry="6" fill="#020617"/>
+            <ellipse cx="149" cy="46" rx="5" ry="6" fill="#020617"/>
+
+            <!-- قفسه سینه ایکس‌ری نیمه‌شفاف -->
+            <g fill="none" stroke="rgba(103, 232, 249, 0.42)" stroke-width="3.2" stroke-linecap="round">
+              <path d="M105 88 Q122 82 138 88 M142 88 Q158 82 175 88"/>
+              <path d="M135 96 C110 95 104 104 109 111"/>
+              <path d="M145 96 C170 95 176 104 171 111"/>
+              <path d="M135 108 C108 107 102 117 109 124"/>
+              <path d="M145 108 C172 107 178 117 171 124"/>
+              <path d="M135 120 C110 120 106 129 114 135"/>
+              <path d="M145 120 C170 120 174 129 166 135"/>
+              <path d="M135 132 C115 133 113 141 121 145"/>
+              <path d="M145 132 C165 133 167 141 159 145"/>
+            </g>
+
+            <!-- لگن و استخوان ران ایکس‌ری -->
+            <path d="M113 182 C108 190 114 206 126 206 C133 206 136 199 140 199 C144 199 147 206 154 206 C166 206 172 190 167 182 C159 177 150 182 140 182 C130 182 121 177 113 182 Z"
+                  fill="rgba(34,211,238,0.16)" stroke="rgba(103,232,249,0.5)" stroke-width="1.5"/>
+            <line x1="122" y1="205" x2="117" y2="285" stroke="rgba(103,232,249,0.4)" stroke-width="6" stroke-linecap="round"/>
+            <line x1="158" y1="205" x2="163" y2="285" stroke="rgba(103,232,249,0.4)" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- مهره‌های ستون فقرات -->
+            <g fill="rgba(34,211,238,0.32)" stroke="#22d3ee" stroke-width="1.8">
+              <rect x="125" y="77" width="30" height="12" rx="4"/>
+              <rect x="123" y="94" width="34" height="12" rx="4"/>
+              <rect x="122" y="111" width="36" height="12" rx="4"/>
+              <rect x="122" y="128" width="36" height="12" rx="4"/>
+              <rect x="123" y="145" width="34" height="12" rx="4"/>
+              <rect x="124" y="162" width="32" height="12" rx="4"/>
+              <rect x="125" y="179" width="30" height="12" rx="4"/>
+            </g>
+
+            <!-- غضروف‌های بین مهره‌ها -->
+            <g fill="#38bdf8">
+              <rect x="129" y="90" width="22" height="3.5" rx="1.8"/>
+              <rect x="129" y="107" width="22" height="3.5" rx="1.8"/>
+              <rect x="129" y="124" width="22" height="3.5" rx="1.8"/>
+              <rect x="129" y="141" width="22" height="3.5" rx="1.8"/>
+              <rect x="129" y="158" width="22" height="3.5" rx="1.8"/>
+              <rect x="129" y="175" width="22" height="3.5" rx="1.8"/>
+            </g>
+
+            <!-- نخاع درخشان درون لوله ستون مهره‌ها -->
+            <g class="spinal-cord-glow" onclick="foundSpinalCord()">
+              <line x1="140" y1="68" x2="140" y2="196" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
+              <line x1="140" y1="68" x2="140" y2="196" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <!-- برچسب‌های راهنما -->
+            <text x="215" y="104" fill="#67e8f9" font-size="11" font-weight="bold">مهره‌ها</text>
+            <text x="215" y="130" fill="#38bdf8" font-size="11" font-weight="bold">غضروف</text>
+            <text x="58" y="146" fill="#fde047" font-size="12" font-weight="bold">⚡ نخاع؟</text>
+          </g>
+        </svg>
+      </div>
+
       <div>
-        <button class="btn btn-secondary" onclick="flexArm()">💪 جمع کردن بازو</button>
-        <button class="btn" onclick="extendArm()">✋ باز کردن دست</button>
+        <button id="xrayBtn" class="btn btn-xray" onclick="activateXray()">🔬 روشن کردن دستگاه ایکس‌ری (X-Ray)</button>
       </div>
-    </div>
 
-    <div style="margin-top:12px;">
-      <p><strong>سوال روبو:</strong> ماهیچه‌ها با استخوان چیکار می‌کنند؟</p>
-      <button class="btn btn-option" onclick="checkMusclePull(true, this)">فقط استخوان را به سمت خودشان می‌کشند</button>
-      <button class="btn btn-option" onclick="checkMusclePull(false, this)">استخوان را به جلو هل می‌دهند</button>
-    </div>
+      <div class="facts-grid">
+        <div class="fact-pill">هر مهره یک سوراخ دارد؛ از روی هم قرار گرفتن مهره‌ها لوله‌ای ساخته می‌شود که «نخاع» درون آن است!</div>
+      </div>
 
-    <button id="next2" class="btn btn-next" onclick="goToPage(3)">مرحله بعد: انواع ماهیچه‌ها ⬅️</button>
-  </section>
+      <button id="next5" class="btn btn-next" onclick="goToPage(6)">مرحله بعد: مفصل و غضروف ⬅️</button>
+    </section>
 
-  <!-- صفحه ۳: ماهیچه‌های ارادی و غیرارادی -->
-  <section id="page3" class="page">
-    <h2>❤️ مرحله ۲: ماهیچه ارادی یا غیرارادی؟</h2>
-    <p>به روبو کمک کن تشخیص بده کدوم ماهیچه با خواست ما حرکت می‌کنه (ارادی) و کدوم خودش کار می‌کنه (غیرارادی)!</p>
+    <!-- صفحه ۶: مفصل و غضروف -->
+    <section id="page6" class="page">
+      <h2>🧩 مرحله ۵: چرا زانوی روبو صدا می‌ده؟ (مفصل و غضروف)</h2>
+      <p>استخوان‌های ربات در محل <strong>مفصل</strong> دارند به هم ساییده می‌شوند! چه چیزی باید بین دو استخوان بذاریم؟</p>
 
-    <div class="organ-card">
-      <span id="organEmoji" class="organ-icon">❤️</span>
-      <h3 id="organTitle" style="margin:5px 0;">ماهیچه قلب</h3>
-      <p id="organDesc" style="font-size:14px; color:#475569;">می‌دونستی قلب هم یک ماهیچه است؟ آیا می‌تونی بهش بگی الان نتپه؟</p>
-    </div>
-
-    <div id="organButtons">
-      <button class="btn btn-option" onclick="answerOrgan('voluntary')">🖐️ ارادی (با خواست ما)</button>
-      <button class="btn btn-option" onclick="answerOrgan('involuntary')">⚙️ غیرارادی (خودکار)</button>
-    </div>
-    <p id="organCounter" style="font-size:13px; color:#64748b; margin-top:10px;">کارت ۱ از ۴</p>
-
-    <button id="next3" class="btn btn-next" onclick="goToPage(4)">مرحله بعد: اسکلت درونی ⬅️</button>
-  </section>
-
-  <!-- صفحه ۴: اسکلت درونی و محافظت -->
-  <section id="page4" class="page">
-    <h2>🩻 مرحله ۳: به روبو نشون بده! (اسکلت درونی)</h2>
-    <p id="skelMission" style="font-weight:bold; color:#7c3aed; font-size:16px;">
-      ماموریت ۱: روی استخوانی کلیک کن که از «مغز» محافظت می‌کند!
-    </p>
-
-    <div style="background:#0f172a; border-radius:20px; padding:15px; max-width:350px; margin:0 auto;">
-      <svg width="240" height="260" viewBox="0 0 240 260">
-        <!-- جمجمه -->
-        <g id="part-skull" class="hotspot" onclick="clickSkeleton('skull')">
-          <circle cx="120" cy="45" r="28" fill="#f1f5f9" stroke="#38bdf8" stroke-width="3"/>
-          <circle cx="110" cy="42" r="5" fill="#0f172a"/>
-          <circle cx="130" cy="42" r="5" fill="#0f172a"/>
-        </g>
-
-        <!-- قفسه سینه -->
-        <g id="part-ribs" class="hotspot" onclick="clickSkeleton('ribs')">
-          <ellipse cx="120" cy="112" rx="38" ry="28" fill="rgba(241,245,249,0.28)" stroke="#f8fafc" stroke-width="5"/>
-          <line x1="86" y1="102" x2="154" y2="102" stroke="#f8fafc" stroke-width="4"/>
-          <line x1="84" y1="114" x2="156" y2="114" stroke="#f8fafc" stroke-width="4"/>
-          <line x1="88" y1="126" x2="152" y2="126" stroke="#f8fafc" stroke-width="4"/>
-        </g>
-
-        <!-- دست و پا -->
-        <line x1="82" y1="95" x2="48" y2="165" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
-        <line x1="158" y1="95" x2="192" y2="165" stroke="#94a3b8" stroke-width="8" stroke-linecap="round"/>
-        <ellipse cx="120" cy="188" rx="28" ry="12" fill="#e2e8f0"/>
-        <line x1="104" y1="198" x2="96" y2="250" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
-        <line x1="136" y1="198" x2="144" y2="250" stroke="#94a3b8" stroke-width="9" stroke-linecap="round"/>
-      </svg>
-    </div>
-
-    <div class="facts-grid">
-      <div class="fact-pill">۱. به بدن شکل می‌دهد</div>
-      <div class="fact-pill">۲. از اندام‌های حساس محافظت می‌کند</div>
-      <div class="fact-pill">۳. به حرکت بدن کمک می‌کند</div>
-    </div>
-
-    <button id="next4" class="btn btn-next" onclick="goToPage(5)">مرحله بعد: اسکنر ایکس‌ری نخاع! ⬅️</button>
-  </section>
-
-  <!-- صفحه ۵: دستگاه ایکس‌ری (ستون مهره‌ها و نخاع) -->
-  <section id="page5" class="page">
-    <h2>☢️ مرحله ۴: دستگاه ایکس‌ری! (ستون مهره‌ها و نخاع)</h2>
-    <p id="xrayPrompt" style="font-weight:bold; color:#0284c7;">
-      اول دکمه «اسکن ایکس‌ری» را بزن تا داخل بدن و ستون فقرات دیده بشه!
-    </p>
-
-    <div id="xrayStage" class="xray-stage">
-      <div class="scan-laser"></div>
-      <svg width="260" height="270" viewBox="0 0 260 270">
-        <!-- سایه بدن انسان -->
-        <path d="M 130 22 C 150 22 158 38 158 54 C 158 66 150 74 146 78 L 190 95 C 204 102 208 118 205 145 L 195 225 L 175 225 L 178 138 L 166 142 L 166 255 L 94 255 L 94 142 L 82 138 L 85 225 L 65 225 L 55 145 C 52 118 56 102 70 95 L 114 78 C 110 74 102 66 102 54 C 102 38 110 22 130 22 Z"
-              fill="#334155" stroke="#64748b" stroke-width="2"/>
-
-        <!-- لایه ایکس‌ری -->
-        <g id="xray-internals">
-          <ellipse cx="130" cy="130" rx="34" ry="30" fill="none" stroke="rgba(34,211,238,0.35)" stroke-width="3"/>
-          <line x1="100" y1="118" x2="160" y2="118" stroke="rgba(34,211,238,0.3)" stroke-width="3"/>
-          <line x1="97" y1="130" x2="163" y2="130" stroke="rgba(34,211,238,0.3)" stroke-width="3"/>
-          <line x1="100" y1="142" x2="160" y2="142" stroke="rgba(34,211,238,0.3)" stroke-width="3"/>
-
-          <!-- مهره‌های ستون فقرات -->
-          <g fill="rgba(34,211,238,0.35)" stroke="#22d3ee" stroke-width="2">
-            <rect x="115" y="78" width="30" height="14" rx="4"/>
-            <rect x="113" y="98" width="34" height="14" rx="4"/>
-            <rect x="112" y="118" width="36" height="14" rx="4"/>
-            <rect x="112" y="138" width="36" height="14" rx="4"/>
-            <rect x="113" y="158" width="34" height="14" rx="4"/>
-            <rect x="114" y="178" width="32" height="14" rx="4"/>
-            <rect x="115" y="198" width="30" height="14" rx="4"/>
+      <div class="joint-area">
+        <svg width="260" height="170" viewBox="0 0 260 170">
+          <g id="boneTop" class="squeak">
+            <rect x="112" y="10" width="36" height="58" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+            <circle cx="118" cy="65" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+            <circle cx="142" cy="65" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
           </g>
 
-          <!-- غضروف‌های بین مهره‌ها -->
-          <g fill="#38bdf8">
-            <rect x="119" y="93" width="22" height="4" rx="2"/>
-            <rect x="119" y="113" width="22" height="4" rx="2"/>
-            <rect x="119" y="133" width="22" height="4" rx="2"/>
-            <rect x="119" y="153" width="22" height="4" rx="2"/>
-            <rect x="119" y="173" width="22" height="4" rx="2"/>
-            <rect x="119" y="193" width="22" height="4" rx="2"/>
+          <rect id="cartilage-pad" x="96" y="76" width="68" height="16" rx="8" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+
+          <g id="boneBottom" class="squeak">
+            <circle cx="118" cy="103" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+            <circle cx="142" cy="103" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+            <rect x="112" y="100" width="36" height="58" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
           </g>
 
-          <!-- نخاع درخشان درون لوله ستون مهره‌ها -->
-          <g class="spinal-cord-glow" onclick="foundSpinalCord()">
-            <line x1="130" y1="68" x2="130" y2="215" stroke="#facc15" stroke-width="9" stroke-linecap="round"/>
-            <line x1="130" y1="68" x2="130" y2="215" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <text id="squeakText" x="175" y="90" fill="#ef4444" font-size="14" font-weight="bold">قیژژژ! 💥</text>
+        </svg>
+
+        <div>
+          <button class="btn btn-option" onclick="placeJointPart('cartilage', this)">🟦 قرار دادن «غضروف» نرم</button>
+          <button class="btn btn-option" onclick="placeJointPart('stone', this)">🪨 قرار دادن سنگ سفت</button>
+          <button class="btn btn-option" onclick="placeJointPart('glue', this)">🧴 چسباندن با چسب دوقلو</button>
+        </div>
+      </div>
+
+      <button id="next6" class="btn btn-next" onclick="goToPage(7)">مرحله بعد: مغز و اعصاب ⬅️</button>
+    </section>
+
+    <!-- صفحه ۷: مغز، نخاع و اعصاب (بصری روی بدن واقعی + حرکت دست با رسیدن پیام) -->
+    <section id="page7" class="page">
+      <h2>🧠 مرحله ۶: پیام حرکت چطور به ماهیچه می‌رسه؟</h2>
+      <p id="nerveStepText" style="font-weight:bold; color:#0284c7;">
+        گام ۱: اول روی «مغز» درون سر کلیک کن تا دستور بلند کردن دست صادر بشه!
+      </p>
+
+      <div id="nerveStage" class="nerve-stage">
+        <svg id="nerveBodySvg" width="360" height="310" viewBox="0 0 360 310">
+          <!-- هاله پس‌زمینه بدن -->
+          <!-- سر و تنه و پای چپ و راست و دست چپ -->
+          <path d="M170 20 C193 20 206 36 206 58 C206 72 198 83 188 89 L188 102 L222 114 L212 204 L206 296 L180 296 L176 218 L164 218 L160 296 L134 296 L128 204 L118 114 L152 102 L152 89 C142 83 134 72 134 58 C134 36 147 20 170 20 Z"
+                fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="2.2"/>
+          <!-- دست چپ ثابت -->
+          <path d="M118 114 L92 170 L82 222 C80 229 90 232 94 225 L108 176 L126 140 Z"
+                fill="rgba(56, 189, 248, 0.16)" stroke="#38bdf8" stroke-width="2"/>
+
+          <!-- دست راست متحرک (وقتی پیام می‌رسه، خم میشه و بالا میره!) -->
+          <g id="moving-arm-upper">
+            <!-- بازو -->
+            <path d="M214 114 L268 164 L254 182 L206 138 Z" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="2"/>
+            <!-- استخوان بازو -->
+            <line x1="216" y1="126" x2="260" y2="173" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- ماهیچه جلو بازو (گام ۳: قابل کلیک) -->
+            <g class="nerve-hotspot" onclick="clickNerve(3)">
+              <path id="nerve-biceps" d="M222 122 Q248 134 256 164 Q238 158 222 122 Z" fill="#f87171" stroke="#fecaca" stroke-width="2"/>
+              <circle cx="242" cy="144" r="18" fill="transparent"/>
+            </g>
+
+            <!-- ساعد و کف دست متحرک -->
+            <g id="moving-forearm">
+              <path d="M266 168 L302 216 C308 223 297 232 290 224 L253 179 Z" fill="rgba(56, 189, 248, 0.22)" stroke="#38bdf8" stroke-width="2"/>
+              <line x1="262" y1="175" x2="294" y2="216" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="298" cy="221" r="9" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+            </g>
+
+            <!-- خط عصب داخل بازو -->
+            <path id="line2b" class="nerve-path" d="M215 124 L242 146"/>
           </g>
 
-          <text x="195" y="108" fill="#67e8f9" font-size="11" font-weight="bold">استخوان مهره</text>
-          <text x="195" y="136" fill="#38bdf8" font-size="11" font-weight="bold">غضروف</text>
-          <text x="58" y="148" fill="#fde047" font-size="12" font-weight="bold">⚡ نخاع؟</text>
-        </g>
-      </svg>
-    </div>
+          <!-- خطوط حرکتی هنگام بالا رفتن دست -->
+          <g class="motion-lines" stroke="#4ade80" stroke-width="3" stroke-linecap="round" fill="none">
+            <path d="M306 120 Q320 135 316 155"/>
+            <path d="M318 112 Q335 130 330 158"/>
+          </g>
 
-    <div>
-      <button id="xrayBtn" class="btn btn-xray" onclick="activateXray()">🔬 روشن کردن دستگاه ایکس‌ری (X-Ray)</button>
-    </div>
+          <!-- مسیرهای عصبی (مغز -> نخاع -> عصب دست) -->
+          <line id="line1" class="nerve-path" x1="170" y1="68" x2="170" y2="124"/>
+          <path id="line2" class="nerve-path" d="M170 124 Q195 122 215 124"/>
 
-    <div class="facts-grid">
-      <div class="fact-pill">هر مهره یک سوراخ دارد؛ از روی هم قرار گرفتن مهره‌ها لوله‌ای ساخته می‌شود که «نخاع» درون آن است!</div>
-    </div>
+          <!-- گام ۱: مغز آناتومیک داخل سر -->
+          <g class="nerve-hotspot" onclick="clickNerve(1)">
+            <ellipse cx="170" cy="48" rx="26" ry="20" fill="#f472b6" stroke="#fbcfe8" stroke-width="2.5"/>
+            <path d="M154 46 Q162 36 170 43 Q178 36 186 46 M156 54 Q165 48 170 55 Q175 48 184 54" fill="none" stroke="#831843" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="86" y="50" fill="#fbcfe8" font-size="13" font-weight="bold">۱. 🧠 مغز</text>
+            <line x1="115" y1="47" x2="142" y2="47" stroke="#fbcfe8" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </g>
 
-    <button id="next5" class="btn btn-next" onclick="goToPage(6)">مرحله بعد: مفصل و غضروف ⬅️</button>
-  </section>
+          <!-- گام ۲: نخاع در ستون مهره‌ها -->
+          <g class="nerve-hotspot" onclick="clickNerve(2)">
+            <rect x="159" y="106" width="22" height="86" rx="10" fill="rgba(250, 204, 21, 0.25)" stroke="#facc15" stroke-width="2.2"/>
+            <line x1="170" y1="112" x2="170" y2="186" stroke="#fde047" stroke-width="5" stroke-linecap="round"/>
+            <text x="64" y="150" fill="#fde047" font-size="13" font-weight="bold">۲. 🦴 نخاع</text>
+            <line x1="100" y1="146" x2="156" y2="146" stroke="#fde047" stroke-width="1.5" stroke-dasharray="3 3"/>
+          </g>
 
-  <!-- صفحه ۶: مفصل و غضروف -->
-  <section id="page6" class="page">
-    <h2>🧩 مرحله ۵: چرا زانوی روبو صدا می‌ده؟ (مفصل و غضروف)</h2>
-    <p>استخوان‌های ربات در محل <strong>مفصل</strong> دارند به هم ساییده می‌شوند! چه چیزی باید بین دو استخوان بذاریم؟</p>
+          <!-- برچسب گام ۳ -->
+          <text x="275" y="96" fill="#fca5a5" font-size="13" font-weight="bold">۳. ⚡ عصب و ماهیچه</text>
+          <line x1="268" y1="102" x2="246" y2="130" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="3 3"/>
+        </svg>
 
-    <div class="joint-area">
-      <svg width="260" height="170" viewBox="0 0 260 170">
-        <g id="boneTop" class="squeak">
-          <rect x="112" y="10" width="36" height="58" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
-          <circle cx="118" cy="65" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
-          <circle cx="142" cy="65" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
-        </g>
-
-        <rect id="cartilage-pad" x="96" y="76" width="68" height="16" rx="8" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
-
-        <g id="boneBottom" class="squeak">
-          <circle cx="118" cy="103" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
-          <circle cx="142" cy="103" r="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
-          <rect x="112" y="100" width="36" height="58" rx="14" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
-        </g>
-
-        <text id="squeakText" x="175" y="90" fill="#ef4444" font-size="14" font-weight="bold">قیژژژ! 💥</text>
-      </svg>
-
-      <div>
-        <button class="btn btn-option" onclick="placeJointPart('cartilage', this)">🟦 قرار دادن «غضروف» نرم</button>
-        <button class="btn btn-option" onclick="placeJointPart('stone', this)">🪨 قرار دادن سنگ سفت</button>
-        <button class="btn btn-option" onclick="placeJointPart('glue', this)">🧴 چسباندن با چسب دوقلو</button>
+        <div class="step-badges">
+          <span id="badge1" class="step-badge">۱. صدور دستور از مغز</span>
+          <span id="badge2" class="step-badge">۲. عبور از نخاع</span>
+          <span id="badge3" class="step-badge">۳. رسیدن به ماهیچه و حرکت دست</span>
+        </div>
       </div>
-    </div>
 
-    <button id="next6" class="btn btn-next" onclick="goToPage(7)">مرحله بعد: مغز و اعصاب ⬅️</button>
-  </section>
+      <button id="next7" class="btn btn-next" onclick="goToPage(8)">مرحله آخر: مراقبت از بدن ⬅️</button>
+    </section>
 
-  <!-- صفحه ۷: مغز، نخاع و اعصاب -->
-  <section id="page7" class="page">
-    <h2>🧠 مرحله ۶: پیام حرکت چطور به ماهیچه می‌رسه؟</h2>
-    <p id="nerveStepText" style="font-weight:bold; color:#0284c7;">
-      گام ۱: اول روی «فرمانده بدن (مغز)» کلیک کن تا دستور خم کردن دست صادر بشه!
-    </p>
+    <!-- صفحه ۸: مراقبت از بدن -->
+    <section id="page8" class="page">
+      <h2>🏥 مرحله ۷: پزشک کوچولو! (مراقبت از بدن)</h2>
+      <p>استخوان زنده است و ممکن است بشکند! <strong>۳ کار درست</strong> که باعث محکم شدن و سلامت استخوان‌ها می‌شود را انتخاب کن:</p>
 
-    <div style="background:#f8fafc; border-radius:18px; padding:15px; border:2px solid #e2e8f0;">
-      <svg width="310" height="210" viewBox="0 0 310 210">
-        <line id="line1" class="nerve-line" x1="155" y1="50" x2="155" y2="115"/>
-        <path id="line2" class="nerve-line" d="M 155 125 Q 200 130 240 160"/>
-
-        <g class="nerve-node" onclick="clickNerve(1)">
-          <circle cx="155" cy="38" r="28" fill="#fbcfe8" stroke="#db2777" stroke-width="3"/>
-          <text x="155" y="43" text-anchor="middle" font-size="14" font-weight="bold" fill="#831843">🧠 مغز</text>
-        </g>
-
-        <g class="nerve-node" onclick="clickNerve(2)">
-          <rect x="115" y="105" width="80" height="32" rx="12" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
-          <text x="155" y="126" text-anchor="middle" font-size="13" font-weight="bold" fill="#713f12">🦴 نخاع</text>
-        </g>
-
-        <g class="nerve-node" onclick="clickNerve(3)">
-          <rect x="200" y="145" width="95" height="36" rx="14" fill="#bfdbfe" stroke="#2563eb" stroke-width="3"/>
-          <text x="247" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">⚡ عصب و ماهیچه</text>
-        </g>
-
-        <text x="58" y="175" font-size="12" fill="#475569">رشته‌های عصبی پیام را</text>
-        <text x="58" y="192" font-size="12" fill="#475569">به سراسر بدن می‌رسانند!</text>
-      </svg>
-    </div>
-
-    <button id="next7" class="btn btn-next" onclick="goToPage(8)">مرحله آخر: مراقبت از بدن ⬅️</button>
-  </section>
-
-  <!-- صفحه ۸: مراقبت از بدن -->
-  <section id="page8" class="page">
-    <h2>🏥 مرحله ۷: پزشک کوچولو! (مراقبت از بدن)</h2>
-    <p>استخوان زنده است و ممکن است بشکند! <strong>۳ کار درست</strong> که باعث محکم شدن و سلامت استخوان‌ها می‌شود را انتخاب کن:</p>
-
-    <div class="care-grid">
-      <div class="care-item" onclick="selectCare(this, true)">
-        <span class="care-emoji">🥛</span>
-        خوردن شیر و لبنیات
+      <div class="care-grid">
+        <div class="care-item" onclick="selectCare(this, true)">
+          <span class="care-emoji">🥛</span>
+          خوردن شیر و لبنیات
+        </div>
+        <div class="care-item" onclick="selectCare(this, true)">
+          <span class="care-emoji">☀️</span>
+          نور خورشید (ویتامین D)
+        </div>
+        <div class="care-item" onclick="selectCare(this, false)">
+          <span class="care-emoji">🎒</span>
+          کوله‌پشتی روی یک شانه
+        </div>
+        <div class="care-item" onclick="selectCare(this, true)">
+          <span class="care-emoji">🪑</span>
+          صاف نشستن پشت میز
+        </div>
+        <div class="care-item" onclick="selectCare(this, false)">
+          <span class="care-emoji">🥤</span>
+          نوشابه و خوراکی ناسالم
+        </div>
+        <div class="care-item" onclick="selectCare(this, false)">
+          <span class="care-emoji">📱</span>
+          خم کردن طولانی گردن
+        </div>
       </div>
-      <div class="care-item" onclick="selectCare(this, true)">
-        <span class="care-emoji">☀️</span>
-        نور خورشید (ویتامین D)
-      </div>
-      <div class="care-item" onclick="selectCare(this, false)">
-        <span class="care-emoji">🎒</span>
-        کوله‌پشتی روی یک شانه
-      </div>
-      <div class="care-item" onclick="selectCare(this, true)">
-        <span class="care-emoji">🪑</span>
-        صاف نشستن پشت میز
-      </div>
-      <div class="care-item" onclick="selectCare(this, false)">
-        <span class="care-emoji">🥤</span>
-        نوشابه و خوراکی ناسالم
-      </div>
-      <div class="care-item" onclick="selectCare(this, false)">
-        <span class="care-emoji">📱</span>
-        خم کردن طولانی گردن
-      </div>
-    </div>
 
-    <button id="next8" class="btn btn-next" onclick="goToPage(9)">دریافت مدال قهرمانی 🏆</button>
-  </section>
+      <button id="next8" class="btn btn-next" onclick="goToPage(9)">دریافت مدال قهرمانی 🏆</button>
+    </section>
 
-  <!-- صفحه ۹: پایان -->
-  <section id="page9" class="page">
-    <div class="trophy">🏆</div>
-    <h1 id="finalTitle">آفرین دانشمند حرکت بدن!</h1>
-    <p id="finalDesc" style="font-size:16px;">تو به روبو همه چیز را درباره ماهیچه‌ها، اسکلت درونی، ایکس‌ری ستون مهره‌ها و نخاع، مفصل و غضروف، مغز و اعصاب یاد دادی!</p>
-    <div class="score-badge" style="display:inline-block; font-size:18px; padding:10px 24px; margin:12px 0;">
-      امتیاز نهایی: <span id="finalScore">0</span> ⭐
-    </div>
-    <p style="font-size:13px; color:#64748b; margin-top:8px;">
-      طراحی شده توسط: <strong>سعید ولی‌پور</strong> – آموزگار پایه پنجم، شهرستان بیضا
-    </p>
-    <br>
-    <button class="btn" onclick="location.reload()">بازی دوباره 🔄</button>
-  </section>
+    <!-- صفحه ۹: پایان -->
+    <section id="page9" class="page">
+      <div class="trophy">🏆</div>
+      <h1 id="finalTitle">آفرین دانشمند حرکت بدن!</h1>
+      <p id="finalDesc" style="font-size:16px;">تو به روبو همه چیز را درباره ماهیچه‌ها، اسکلت درونی، ایکس‌ری ستون مهره‌ها و نخاع، مفصل و غضروف، مغز و اعصاب یاد دادی!</p>
+      <div class="score-badge" style="display:inline-block; font-size:18px; padding:10px 24px; margin:12px 0;">
+        امتیاز نهایی: <span id="finalScore">0</span> ⭐
+      </div>
+      <p style="font-size:13px; color:#64748b; margin-top:8px;">
+        طراحی شده توسط: <strong>سعید ولی‌پور</strong> – آموزگار پایه پنجم، شهرستان بیضا
+      </p>
+      <br>
+      <button class="btn" onclick="location.reload()">بازی دوباره 🔄</button>
+    </section>
+  </div>
 </div>
 
 <script>
   let score = 0;
   let studentName = 'دانشمند کوچولو';
   const totalPages = 9;
+
+  /* تمام‌صفحه واقعی مرورگر */
+  function toggleFullScreen() {
+    const btn = document.getElementById('fsBtn');
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+      btn.textContent = '✖ خروج از تمام صفحه';
+    } else {
+      document.exitFullscreen();
+      btn.textContent = '⛶ تمام صفحه';
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('fsBtn');
+    btn.textContent = document.fullscreenElement ? '✖ خروج از تمام صفحه' : '⛶ تمام صفحه';
+  });
 
   function previewName() {
     const val = document.getElementById('studentNameInput').value.trim();
@@ -1001,7 +1367,7 @@
       4: `${studentName}، این اسکلت درونی بدنه! من هنوز جاهاشو بلد نیستم؛ روی قسمت‌هایی که می‌گم کلیک کن!`,
       5: `آخ‌جون ${studentName} جان! رسیدیم به دستگاه ایکس‌ری! دکمه ایکس‌ری رو بزن تا ستون مهره‌ها و نخاع رو ببینیم!`,
       6: `آخ ${studentName}! زانوم صدا می‌ده! استخوان‌هام در مفصل دارن به هم ساییده می‌شن. چیکار کنم؟`,
-      7: `${studentName} جان، وقتی می‌خوام دستم رو خم کنم، دستور چطوری به ماهیچه می‌رسه؟ به ترتیب کلیک کن!`,
+      7: `${studentName} جان، وقتی می‌خوام دستم رو خم کنم، دستور چطوری به ماهیچه می‌رسه؟ به ترتیب روی بدن کلیک کن تا حرکتش رو ببینی!`,
       8: `بریم مرحله آخر ${studentName}! برای اینکه استخوان‌هامون محکم بمونن، ۳ تا کار درست رو انتخاب کن!`,
       9: `هورااا ${studentName} جان! تو واقعاً عالی بودی! من الان همه‌ی درس حرکت بدن رو از تو یاد گرفتم!`
     };
@@ -1051,18 +1417,42 @@
     }
   }
 
-  /* مرحله ۳: ارادی و غیرارادی */
+  /* مرحله ۳: ارادی و غیرارادی (با SVG آناتومیک ماهیچه معده) */
+  const stomachSvg = `
+    <svg width="108" height="108" viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="stomachGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fda4af"/>
+          <stop offset="50%" stop-color="#f43f5e"/>
+          <stop offset="100%" stop-color="#be123c"/>
+        </linearGradient>
+      </defs>
+      <!-- مری -->
+      <path d="M52 10 L54 34 C54 38 64 38 64 34 L63 10 Z" fill="#fb7185" stroke="#9f1239" stroke-width="2.5"/>
+      <!-- بدنه ماهیچه‌ای معده -->
+      <path d="M54 34 C30 34 18 54 22 76 C26 98 52 108 76 102 C95 97 104 80 100 66 C98 58 88 56 85 64 C82 72 72 78 62 76 C52 74 52 58 64 46 C67 42 66 36 64 34 Z"
+            fill="url(#stomachGrad)" stroke="#9f1239" stroke-width="3" stroke-linejoin="round"/>
+      <!-- خطوط بافت ماهیچه‌ای معده -->
+      <path d="M36 52 C30 66 36 82 52 90" fill="none" stroke="#ffe4e6" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+      <path d="M46 58 C42 70 48 80 62 84" fill="none" stroke="#ffe4e6" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      <path d="M32 76 C44 92 66 96 84 86" fill="none" stroke="#881337" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+      <!-- خروجی به روده -->
+      <path d="M98 67 C106 66 110 74 106 82" fill="none" stroke="#f43f5e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M98 67 C106 66 110 74 106 82" fill="none" stroke="#9f1239" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  `;
+
   const organs = [
-    { emoji: '❤️', title: 'ماهیچه قلب', desc: 'می‌دونستی قلب هم یک ماهیچه است؟ آیا می‌تونی بهش بگی الان نتپه؟', type: 'involuntary', hint: 'وقتی خوابی هم قلبت خودش می‌تپه! پس غیرارادیه.' },
-    { emoji: '💪', title: 'ماهیچه دست', desc: 'وقتی می‌خوای مشق بنویسی یا لیوان برداری...', type: 'voluntary', hint: 'دستت با خواست خودت تکون می‌خوره، پس ارادیه!' },
-    { emoji: '🍽️', title: 'ماهیچه معده', desc: 'وقتی غذا می‌خوری معده خودش غذا رو هضم می‌کنه.', type: 'involuntary', hint: 'معده بدون اینکه بهش دستور بدیم خودکار کار می‌کنه!' },
-    { emoji: '🏃', title: 'ماهیچه پا (دویدن)', desc: 'برای راه رفتن و شوت زدن به توپ...', type: 'voluntary', hint: 'تو خودت تصمیم می‌گیری کی بدوی، پس ارادیه!' }
+    { visual: '<span class="emoji-big">❤️</span>', title: 'ماهیچه قلب', desc: 'می‌دونستی قلب هم یک ماهیچه است؟ آیا می‌تونی بهش بگی الان نتپه؟', type: 'involuntary', hint: 'وقتی خوابی هم قلبت خودش می‌تپه! پس غیرارادیه.' },
+    { visual: '<span class="emoji-big">💪</span>', title: 'ماهیچه دست', desc: 'وقتی می‌خوای مشق بنویسی یا لیوان برداری...', type: 'voluntary', hint: 'دستت با خواست خودت تکون می‌خوره، پس ارادیه!' },
+    { visual: stomachSvg, title: 'ماهیچه معده', desc: 'وقتی غذا می‌خوری، دیواره‌ی ماهیچه‌ای معده خودش غذا رو له و هضم می‌کنه.', type: 'involuntary', hint: 'معده بدون اینکه بهش دستور بدیم خودکار کار می‌کنه!' },
+    { visual: '<span class="emoji-big">🏃</span>', title: 'ماهیچه پا (دویدن)', desc: 'برای راه رفتن و شوت زدن به توپ...', type: 'voluntary', hint: 'تو خودت تصمیم می‌گیری کی بدوی، پس ارادیه!' }
   ];
   let organIndex = 0;
 
   function loadOrgan() {
     const o = organs[organIndex];
-    document.getElementById('organEmoji').textContent = o.emoji;
+    document.getElementById('organVisual').innerHTML = o.visual;
     document.getElementById('organTitle').textContent = o.title;
     document.getElementById('organDesc').textContent = o.desc;
     document.getElementById('organCounter').textContent = `کارت ${organIndex + 1} از ${organs.length}`;
@@ -1080,7 +1470,7 @@
         document.getElementById('organButtons').style.display = 'none';
         document.getElementById('organTitle').textContent = `آفرین ${studentName}! همه کارت‌ها تمام شد 🎉`;
         document.getElementById('organDesc').textContent = 'فرق ماهیچه ارادی و غیرارادی رو عالی یاد گرفتی.';
-        document.getElementById('organEmoji').textContent = '🌟';
+        document.getElementById('organVisual').innerHTML = '<span class="emoji-big">🌟</span>';
         document.getElementById('next3').classList.add('show');
       }
     } else {
@@ -1166,7 +1556,7 @@
     }
   }
 
-  /* مرحله ۷: مغز، نخاع و اعصاب */
+  /* مرحله ۷: مغز، نخاع، اعصاب و حرکت واقعی بازو */
   let nerveStep = 1;
   function clickNerve(num) {
     if (num !== nerveStep) {
@@ -1177,19 +1567,24 @@
     if (num === 1) {
       addScore(15);
       document.getElementById('line1').classList.add('active-signal');
-      document.getElementById('nerveStepText').textContent = 'گام ۲: حالا روی «نخاع» کلیک کن که داخل ستون مهره‌ها به مغز کمک می‌کنه!';
-      say(`آفرین ${studentName}! مغز فرمانده بدنه و حتی در خواب هم قلب و شش‌ها رو کنترل می‌کنه.`, 'good');
+      document.getElementById('badge1').classList.add('done');
+      document.getElementById('nerveStepText').textContent = 'گام ۲: حالا روی «نخاع» در وسط بدن کلیک کن تا پیام به سمت دست هدایت بشه!';
+      say(`آفرین ${studentName}! مغز فرمانده بدنه و دستور حرکت رو فرستاد سمت نخاع!`, 'good');
       nerveStep = 2;
     } else if (num === 2) {
       addScore(15);
       document.getElementById('line2').classList.add('active-signal');
-      document.getElementById('nerveStepText').textContent = 'گام ۳: حالا روی «عصب و ماهیچه» کلیک کن تا پیام برسه و حرکت انجام بشه!';
-      say(`عالیه ${studentName} جان! نخاع پیام رو دریافت کرد و داره می‌فرسته به رشته‌های عصبی!`, 'good');
+      document.getElementById('line2b').classList.add('active-signal');
+      document.getElementById('badge2').classList.add('done');
+      document.getElementById('nerveStepText').textContent = 'گام ۳: حالا روی «ماهیچه بازو» کلیک کن تا پیام برسه و ببینی دست چطور حرکت می‌کنه!';
+      say(`عالیه ${studentName} جان! نخاع پیام رو دریافت کرد و از طریق رشته‌های عصبی فرستاد به سمت بازو!`, 'good');
       nerveStep = 3;
     } else if (num === 3) {
       addScore(20);
-      document.getElementById('nerveStepText').textContent = 'پیام رسید و بازو خم شد! 🎉';
-      say(`درسته ${studentName} باهوش! عصب‌ها مثل سیم، فرمان مغز و نخاع رو به ماهیچه‌ها می‌رسونن و پیام‌های چشم و گوش رو هم به مغز می‌برن!`, 'good');
+      document.getElementById('nerveBodySvg').classList.add('arm-lifted');
+      document.getElementById('badge3').classList.add('done');
+      document.getElementById('nerveStepText').textContent = '🎉 پیام رسید، ماهیچه منقبض شد و دست بالا رفت!';
+      say(`واااو ${studentName} باهوش! دیدی چطور دست حرکت کرد؟ عصب‌ها مثل سیم، فرمان مغز و نخاع رو به ماهیچه‌ها می‌رسونن!`, 'good');
       document.getElementById('next7').classList.add('show');
       nerveStep = 4;
     }
